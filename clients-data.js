@@ -6,7 +6,7 @@
  */
 window.SAIRAM_PORTFOLIO_CONFIG = {
   brand: {
-    studioName: "Sairam Studio",
+    studioName: "Sairam Web Studio",
     tagline: "Client Websites & Web Apps",
     ownerName: "A Sairam Kumar Patro",
     email: "itsairamkumar@gmail.com",
@@ -30,7 +30,7 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
       featured: true,
       accent: "#D97706",
       tagline: "Cloud-hosted cafe & restaurant management app streamlining live table orders, menu control, and billing.",
-      description: "Custom cloud web application engineered for cafe and restaurant operations—streamlining table management, order tracking, billing, and daily sales visibility directly in the browser with Google SEO optimization.",
+      description: "Custom cloud web application engineered for cafe and restaurant operations, streamlining table management, order tracking, billing, and daily sales visibility directly in the browser with Google SEO optimization.",
       challenge: "Manual order slips and disconnected spreadsheets slowed down peak-hour table turnaround and billing accuracy.",
       solution: "Built and deployed a live cloud-hosted Cafe & Restaurant Management web app accessible instantly across desktop and mobile browsers.",
       deliverables: ["Live Cloud Web App", "Order & Table Flow", "Google SEO Ready", "Mobile Responsive"],
@@ -60,9 +60,9 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
       featured: true,
       accent: "#DC2626",
       tagline: "Step-by-step interactive creator launch website helping new YouTubers plan, equip, and grow systematically.",
-      description: "Designed and deployed an engaging, Google SEO optimized creator-focused web experience guiding beginners from niche selection and equipment setup to content workflow and monetization.",
+      description: "Designed and deployed an engaging, Google SEO optimized creator focused web experience guiding beginners from niche selection and equipment setup to content workflow and monetization.",
       challenge: "New creators get lost in scattered advice and struggle to structure their first 30 days on YouTube.",
-      solution: "Engineered a clear, responsive, SEO-ready interactive guide website hosted live with instant mobile and desktop usability.",
+      solution: "Engineered a clear, responsive, SEO ready interactive guide website hosted live with instant mobile and desktop usability.",
       deliverables: ["Editorial Brand UI", "Interactive Guide", "Google SEO Ready", "Mobile Responsive"],
       metrics: [
         { label: "Status", value: "Live" },
@@ -70,7 +70,7 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
         { label: "Responsive", value: "100%" }
       ],
       testimonial: {
-        quote: "Clear, fast, and practical—makes launching a YouTube channel feel structured from day one.",
+        quote: "Clear, fast, and practical, makes launching a YouTube channel feel structured from day one.",
         author: "Creator Blueprint",
         role: "Live Published Project"
       }
@@ -120,7 +120,7 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
       featured: true,
       accent: "#3B49DF",
       tagline: "Live sample portfolio website engineered for creators, consultants, and agencies with responsive QA & Google SEO.",
-      description: "Live portfolio sample built for freelancers, studio founders, and consultants—featuring crisp visual hierarchy, mobile-first layout, fast loading speed, and Google SEO structure.",
+      description: "Live portfolio sample built for freelancers, studio founders, and consultants, featuring crisp visual hierarchy, mobile-first layout, fast loading speed, and Google SEO structure.",
       challenge: "Professionals and independent studios need a clean, trustworthy online showcase that stands out without template clutter.",
       solution: "Engineered a responsive, live-hosted sample portfolio with clean navigation, project breakdowns, and direct client conversion paths.",
       deliverables: ["Portfolio UI System", "Mobile-First Layout", "Google SEO Ready", "Live Preview Sample"],
