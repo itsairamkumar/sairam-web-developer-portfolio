@@ -104,6 +104,36 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
         author: "A1 Fitness BBSR",
         role: "Live Production Client Site"
       }
+    },
+        {
+      id: "creative-portfolio-sample",
+      indexLabel: "04",
+      clientName: "Portfolio",
+      projectTitle: "Interactive Personal Portfolio & Case Study Website",
+      category: "Portfolio",
+      year: "2026",
+      liveUrl: "https://itsairamkumar.github.io/portfolio/",
+      previewSrc: "https://itsairamkumar.github.io/portfolio/",
+      isLocalDemo: false,
+      iframeFriendly: true,
+      seoOptimized: true,
+      featured: true,
+      accent: "#3B49DF",
+      tagline: "Live sample portfolio website engineered for creators, consultants, and agencies with responsive QA & Google SEO.",
+      description: "Live portfolio sample built for freelancers, studio founders, and consultants—featuring crisp visual hierarchy, mobile-first layout, fast loading speed, and Google SEO structure.",
+      challenge: "Professionals and independent studios need a clean, trustworthy online showcase that stands out without template clutter.",
+      solution: "Engineered a responsive, live-hosted sample portfolio with clean navigation, project breakdowns, and direct client conversion paths.",
+      deliverables: ["Portfolio UI System", "Mobile-First Layout", "Google SEO Ready", "Live Preview Sample"],
+      metrics: [
+        { label: "Status", value: "Live" },
+        { label: "Google SEO", value: "Optimized" },
+        { label: "Responsive", value: "100%" }
+      ],
+      testimonial: {
+        quote: "Clean executive portfolio layout designed for fast browsing across desktop and mobile devices.",
+        author: "Portfolio Sample Build",
+        role: "Live Demo Reference"
+      }
     }
   ]
 };
