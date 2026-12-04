@@ -7,8 +7,9 @@
   const brand = baseConfig.brand;
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  const INITIAL_LIMIT = 3;
   let clients = loadClients();
-  let activeCategory = 'All';
+  let activeCategory = clients.length > INITIAL_LIMIT ? 'Featured' : 'All';
   let searchQuery = '';
   let activeCurrency = 'INR';
   let currentModalIndex = 0;
@@ -61,7 +62,7 @@
     window.addEventListener('scroll', () => {
       const top = window.scrollY;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      if (ribbon && max > 0) ribbon.style.width = `${(top / max) * 100}%`;
+      if (ribbon && max > 0) ribbon.style.transform = `scaleX(${Math.min(1, top / max).toFixed(4)})`;
       if (navbar) navbar.classList.toggle('scrolled', top > 20);
     }, { passive: true });
 
@@ -104,7 +105,7 @@
     if (countVal) countVal.textContent = `${String(clients.length).padStart(2, '0')} Verified`;
     if (!container || clients.length === 0) return;
 
-    const featured = clients.slice(0, 4);
+    const featured = clients.slice(0, INITIAL_LIMIT);
     const defaultClient = featured.find((c) => c.id === 'a1-fitness-bbsr') || featured[0];
     const tabLabels = {
       'cafe-restaurant-management': 'Cafe App',
@@ -182,11 +183,18 @@
   function renderFilters() {
     const bar = document.getElementById('categoryFilters');
     if (!bar) return;
-    const cats = ['All', ...new Set(clients.map((c) => c.category))];
-    if (!cats.includes(activeCategory)) activeCategory = 'All';
+    const categoryNames = [...new Set(clients.map((c) => c.category))];
+    const cats = clients.length > INITIAL_LIMIT
+      ? ['Featured', 'All', ...categoryNames]
+      : ['All', ...categoryNames];
+    if (!cats.includes(activeCategory)) {
+      activeCategory = clients.length > INITIAL_LIMIT ? 'Featured' : 'All';
+    }
 
     bar.innerHTML = cats.map((cat) => {
-      const count = cat === 'All' ? clients.length : clients.filter((c) => c.category === cat).length;
+      const count = cat === 'Featured'
+        ? Math.min(INITIAL_LIMIT, clients.length)
+        : (cat === 'All' ? clients.length : clients.filter((c) => c.category === cat).length);
       return `<button type="button" class="filter-pill ${cat === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
     }).join('');
 
@@ -200,13 +208,18 @@
   }
 
   function getFilteredClients() {
-    return clients.filter((c) => {
-      const matchCat = activeCategory === 'All' || c.category === activeCategory;
-      const q = searchQuery.trim().toLowerCase();
-      if (!q) return matchCat;
-      const hay = `${c.clientName} ${c.projectTitle} ${c.category} ${c.tagline} ${(c.deliverables || []).join(' ')}`.toLowerCase();
-      return matchCat && hay.includes(q);
-    });
+    const q = searchQuery.trim().toLowerCase();
+    if (q) {
+      return clients.filter((c) => {
+        const matchCat = (activeCategory === 'All' || activeCategory === 'Featured') || c.category === activeCategory;
+        const hay = `${c.clientName} ${c.projectTitle} ${c.category} ${c.tagline} ${(c.deliverables || []).join(' ')}`.toLowerCase();
+        return matchCat && hay.includes(q);
+      });
+    }
+    if (activeCategory === 'Featured') {
+      return clients.slice(0, INITIAL_LIMIT);
+    }
+    return clients.filter((c) => activeCategory === 'All' || c.category === activeCategory);
   }
 
   // --- Client Gallery Grid (Zero Auto-Iframes) ---
@@ -667,8 +680,10 @@
       const a = document.createElement('a');
       a.href = url;
       a.download = 'clients-data.js';
+      document.body.appendChild(a);
       a.click();
-      URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
       showToast('Downloaded updated clients-data.js!');
     });
   }
@@ -700,7 +715,9 @@
       const cmsOpen = cmsModal?.classList.contains('open');
       const activeModal = previewOpen ? previewModal : (cmsOpen ? cmsModal : null);
 
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'm') {
+      const isCtrlShiftM = (e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === 'm';
+      const isAltShiftM = e.altKey && e.shiftKey && e.key.toLowerCase() === 'm';
+      if (isCtrlShiftM || isAltShiftM) {
         e.preventDefault();
         if (cmsOpen) closeCmsModal();
         else openCmsModal();
