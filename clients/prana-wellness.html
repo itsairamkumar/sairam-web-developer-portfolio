@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Prana Dental &amp; Aesthetics — Modern Smile Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F3F8F6;
+      --surface: #FFFFFF;
+      --ink: #0F2922;
+      --muted: #526B64;
+      --emerald: #0F766E;
+      --mint: #D1FAE5;
+      --border: rgba(15, 41, 34, 0.11);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--ink); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; line-height: 1.55; }
+    .serif { font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; }
+    header {
+      background: rgba(255,255,255,0.9); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 14px clamp(16px, 4vw, 44px);
+      display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 20;
+    }
+    .logo { font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .logo-mark { width: 28px; height: 28px; border-radius: 8px; background: var(--emerald); color: #FFF; display: grid; place-items: center; font-size: 14px; }
+    .btn {
+      background: var(--emerald); color: #FFF; border: none; padding: 10px 18px;
+      border-radius: 10px; font-weight: 600; font-size: 13px; cursor: pointer;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: clamp(24px, 5vw, 52px) clamp(16px, 4vw, 28px); }
+    .hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center; }
+    .pill-tag {
+      display: inline-block; background: var(--mint); color: var(--emerald);
+      font-size: 12px; font-weight: 700; padding: 6px 12px; border-radius: 999px; margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(32px, 4.8vw, 52px); line-height: 1.08; margin-bottom: 14px; }
+    .hero p { color: var(--muted); font-size: 15px; margin-bottom: 20px; }
+    .booking-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+      padding: 22px; box-shadow: 0 20px 44px rgba(15, 41, 34, 0.08);
+    }
+    .slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 16px; }
+    .slot {
+      padding: 9px 6px; border: 1px solid var(--border); border-radius: 9px; background: #FFF;
+      font-size: 12px; font-weight: 600; cursor: pointer; text-align: center;
+    }
+    .slot.active { background: var(--emerald); color: #FFF; border-color: var(--emerald); }
+    select, input[type="text"] {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+      font-family: inherit; font-size: 13px; margin-bottom: 12px;
+    }
+    .treatments { margin-top: 48px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .t-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; cursor: pointer; transition: transform 0.2s, border-color 0.2s;
+    }
+    .t-card:hover, .t-card.selected { transform: translateY(-3px); border-color: var(--emerald); }
+    .t-icon {
+      width: 40px; height: 40px; border-radius: 10px; background: var(--mint); color: var(--emerald);
+      display: grid; place-items: center; font-weight: 700; margin-bottom: 12px;
+    }
+    .t-card h3 { font-size: 17px; margin-bottom: 6px; }
+    .t-card p { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .t-meta { font-size: 12px; font-weight: 700; color: var(--emerald); }
+    .confirm-banner {
+      display: none; margin-top: 12px; padding: 10px 12px; border-radius: 10px;
+      background: var(--mint); color: var(--ink); font-size: 12px; font-weight: 600;
+    }
+    @media (max-width: 820px) {
+      .hero, .treatments { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo"><span class="logo-mark">P</span> Prana Aesthetics</div>
+    <div style="font-size:12px; font-weight:600; color:var(--muted);">★ 4.9/5 (640+ Verified Patients)</div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="pill-tag">3D Digital Smile Design Studio</span>
+        <h1 class="serif">Gentle precision dentistry built around your calm.</h1>
+        <p>Zero-pain laser treatments, invisible aligners, and same-day ceramic veneers led by Dr. Meera Nair &amp; team in Koramangala &amp; Indiranagar.</p>
+        <div style="display:flex; gap:18px; flex-wrap:wrap; font-size:13px; font-weight:600;">
+          <span>✓ CBCT 3D Scanning</span>
+          <span>✓ Evening &amp; Weekend Slots</span>
+          <span>✓ Transparent Pricing</span>
+        </div>
+      </div>
+
+      <div class="booking-card">
+        <h3 class="serif" style="font-size:22px; margin-bottom:12px;">Instant Slot Reservation</h3>
+        <select id="treatmentSelect">
+          <option>3D Smile Design Consultation (₹750)</option>
+          <option>Invisible Aligners Assessment</option>
+          <option>Laser Teeth Whitening (45 mins)</option>
+          <option>Single-Sitting Root Canal</option>
+        </select>
+        <input type="text" id="patientName" placeholder="Patient Full Name" />
+        <div style="font-size:12px; font-weight:600; color:var(--muted);">Select Today's Available Time:</div>
+        <div class="slots" id="slotGrid">
+          <button class="slot active">11:30 AM</button>
+          <button class="slot">02:15 PM</button>
+          <button class="slot">04:45 PM</button>
+          <button class="slot">05:30 PM</button>
+          <button class="slot">06:30 PM</button>
+          <button class="slot">07:15 PM</button>
+        </div>
+        <button class="btn" style="width:100%;" onclick="confirmSlot()">Confirm Instant Appointment</button>
+        <div class="confirm-banner" id="confirmBox"></div>
+      </div>
+    </section>
+
+    <section class="treatments">
+      <article class="t-card selected" onclick="pickTreatment(this, 'Invisible Aligners Assessment')">
+        <div class="t-icon">01</div>
+        <h3>Clear Aligners</h3>
+        <p>Preview your future smile in 3D before starting treatment with custom medical-grade trays.</p>
+        <span class="t-meta">From ₹4,200/mo • Click to select</span>
+      </article>
+      <article class="t-card" onclick="pickTreatment(this, 'Laser Teeth Whitening (45 mins)')">
+        <div class="t-icon">02</div>
+        <h3>Laser Brightening</h3>
+        <p>Up to 6 shades brighter in a single 45-minute sensitivity-free appointment.</p>
+        <span class="t-meta">₹8,500 Flat • Click to select</span>
+      </article>
+      <article class="t-card" onclick="pickTreatment(this, '3D Smile Design Consultation (₹750)')">
+        <div class="t-icon">03</div>
+        <h3>Porcelain Veneers</h3>
+        <p>Ultra-thin hand-layered ceramic veneers tailored to your facial symmetry.</p>
+        <span class="t-meta">10-Year Warranty • Click to select</span>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    let chosenSlot = '11:30 AM';
+    document.getElementById('slotGrid').addEventListener('click', (e) => {
+      const btn = e.target.closest('.slot');
+      if (!btn) return;
+      document.querySelectorAll('.slot').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      chosenSlot = btn.textContent;
+    });
+
+    function pickTreatment(el, label) {
+      document.querySelectorAll('.t-card').forEach(c => c.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('treatmentSelect').value = label;
+    }
+
+    function confirmSlot() {
+      const name = document.getElementById('patientName').value.trim() || 'Guest Patient';
+      const tr = document.getElementById('treatmentSelect').value;
+      const box = document.getElementById('confirmBox');
+      box.textContent = `Confirmed for ${name}: ${tr} at ${chosenSlot}. WhatsApp pass sent!`;
+      box.style.display = 'block';
+    }
+  </script>
+</body>
+</html>

@@ -10,10 +10,10 @@ A lightweight, Google SEO optimized business portfolio showcasing **live interac
 - **Google SEO Ready**: Includes `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `assets/og-cover.svg`, canonical link, Open Graph / Twitter metadata, semantic HTML5 landmarks, and Schema.org JSON-LD (`WebSite`, `ProfessionalService`, `CollectionPage`, `FAQPage`).
 
 ## Deploying to GitHub Pages
-1. Create a repository on GitHub (e.g., `sairam-client-showcase`).
+1. Create a repository on GitHub (e.g., `sairam-web-developer-portfolio`).
 2. Upload all files from this folder (`index.html`, `styles.css`, `app.js`, `clients-data.js`, `robots.txt`, `sitemap.xml`, `manifest.webmanifest`, `assets/`, `clients/`).
 3. Go to **Repository Settings → Pages → Deploy from a branch (`main` / `root`)** and click **Save**.
-4. If your GitHub Pages repository name differs from `sairam-client-showcase`, update the URL in `index.html` (`canonical` / `og:url` / JSON-LD), `robots.txt`, and `sitemap.xml`.
+4. If your GitHub Pages repository name differs from `sairam-web-developer-portfolio`, update the URL in `index.html` (`canonical` / `og:url` / JSON-LD), `robots.txt`, and `sitemap.xml`.
 
 ## Adding Future Client Websites
 - **Option A (Via Code):** Add a new entry to `window.SAIRAM_PORTFOLIO_CONFIG.clients` inside `clients-data.js` and push to GitHub.

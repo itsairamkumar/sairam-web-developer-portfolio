@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, follow" />
+  <title>Aurum Luxury Estates — Private Residences &amp; Waterfront Villas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F3ED;
+      --surface: #FFFFFF;
+      --espresso: #1A1612;
+      --muted: #665E55;
+      --gold: #B68D40;
+      --gold-soft: rgba(182, 141, 64, 0.12);
+      --border: rgba(26, 22, 18, 0.12);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--espresso);
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      line-height: 1.55;
+    }
+    .serif { font-family: 'Cormorant Garamond', Georgia, serif; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(246, 243, 237, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px clamp(16px, 4vw, 48px);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    }
+    .logo { font-size: 22px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+    .logo span { color: var(--gold); }
+    nav { display: flex; gap: 22px; align-items: center; font-size: 13px; font-weight: 600; }
+    nav a { color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    nav a:hover { color: var(--espresso); }
+    .btn {
+      background: var(--espresso); color: #FFF; border: none; padding: 10px 20px;
+      border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .btn:hover { transform: translateY(-1px); background: var(--gold); color: var(--espresso); }
+    .btn-outline {
+      background: transparent; color: var(--espresso); border: 1px solid var(--border);
+      padding: 10px 20px; border-radius: 999px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) clamp(16px, 4vw, 32px); }
+    .hero {
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 36px; align-items: center;
+      padding-top: 24px;
+    }
+    .eyebrow {
+      display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--gold); margin-bottom: 14px;
+    }
+    h1 { font-size: clamp(34px, 5vw, 58px); line-height: 1.05; font-weight: 600; margin-bottom: 18px; }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 48ch; margin-bottom: 24px; }
+    .hero-card {
+      background: linear-gradient(145deg, #27211B, #13100D);
+      color: #F6F3ED; border-radius: 20px; padding: 26px; position: relative; overflow: hidden;
+      box-shadow: 0 24px 50px rgba(26, 22, 18, 0.18);
+    }
+    .hero-card::after {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(182, 141, 64, 0.32), transparent 55%);
+      pointer-events: none;
+    }
+    .arch-visual {
+      height: 190px; border-radius: 14px; margin-bottom: 18px; position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #3A3025, #1D1813);
+      display: flex; align-items: flex-end; padding: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .arch-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.72; }
+    .arch-tag {
+      position: relative; z-index: 2; background: rgba(19, 16, 13, 0.8);
+      padding: 6px 12px; border-radius: 999px; font-size: 11px; color: #F6DFA9;
+      border: 1px solid rgba(246, 223, 169, 0.3);
+    }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+    .stat { padding: 12px; background: rgba(255,255,255,0.05); border-radius: 12px; }
+    .stat strong { display: block; font-size: 18px; color: #F6DFA9; }
+    .stat span { font-size: 11px; color: #C4BCB2; }
+
+    .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pill {
+      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); font-size: 13px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+    }
+    .pill.active, .pill:hover { background: var(--espresso); color: #FFF; border-color: var(--espresso); }
+
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 18px;
+      overflow: hidden; transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(26, 22, 18, 0.09); }
+    .card-thumb {
+      height: 165px; position: relative; padding: 16px; display: flex;
+      flex-direction: column; justify-content: space-between; color: #FFF;
+    }
+    .card-badge {
+      align-self: flex-start; font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.08em; padding: 4px 10px; border-radius: 999px;
+      background: rgba(255,255,255,0.18); backdrop-filter: blur(8px);
+    }
+    .card-body { padding: 18px; }
+    .card-body h3 { font-size: 18px; margin-bottom: 4px; }
+    .card-loc { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .card-meta { display: flex; justify-content: space-between; align-items: center; padding-top: 12px; border-top: 1px solid var(--border); }
+    .price { font-weight: 700; font-size: 15px; color: var(--espresso); }
+
+    .calc-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 22px;
+      padding: clamp(20px, 4vw, 36px); display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: center;
+    }
+    .slider-group { margin-bottom: 16px; }
+    .slider-group label { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-bottom: 6px; }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .calc-result {
+      background: var(--espresso); color: #FFF; border-radius: 16px; padding: 24px;
+    }
+    .calc-result .big { font-size: clamp(28px, 4vw, 40px); color: #F6DFA9; font-weight: 700; margin: 6px 0 14px; }
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; background: var(--espresso); color: #F6DFA9;
+      padding: 12px 18px; border-radius: 12px; font-size: 13px; font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.22); display: none; z-index: 50;
+    }
+    @media (max-width: 860px) {
+      .hero, .grid, .calc-box { grid-template-columns: 1fr; }
+      nav a { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo serif">AURUM<span>.</span></div>
+    <nav>
+      <a href="#residences">Residences</a>
+      <a href="#calculator">Yield &amp; EMI</a>
+      <button class="btn" onclick="openBooking('Private Estate Concierge')">Book Viewing</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="eyebrow">Bespoke Architectural Residences</span>
+        <h1 class="serif">Living spaces sculpted in <em>stone, light &amp; sea</em>.</h1>
+        <p>Explore limited-edition waterfront villas and sky penthouses across Goa, Alibaug, and South Bengaluru. Engineered for multi-generational living and 8.4% target annual yield.</p>
+        <div style="display:flex; gap:12px; flex-wrap:wrap;">
+          <a href="#residences" class="btn" style="text-decoration:none;">Explore Portfolio</a>
+          <a href="#calculator" class="btn-outline" style="text-decoration:none;">Calculate ROI</a>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="arch-visual">
+          <svg viewBox="0 0 400 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="24" y="54" width="210" height="120" stroke="#E6C27A" stroke-width="1.5" opacity="0.7"/>
+            <rect x="78" y="28" width="260" height="146" stroke="#FFFFFF" stroke-width="1" opacity="0.35"/>
+            <line x1="24" y1="120" x2="380" y2="120" stroke="#E6C27A" stroke-width="1" opacity="0.4"/>
+            <circle cx="320" cy="52" r="24" fill="#B68D40" opacity="0.35"/>
+          </svg>
+          <span class="arch-tag">Featured Release • Solis Cliffside Villa</span>
+        </div>
+        <h3 class="serif" style="font-size:24px; margin-bottom:4px;">Solis Pavilion — North Goa</h3>
+        <p style="font-size:13px; color:#C4BCB2;">7,400 sq.ft • Infinity Plunge Deck • Private Concierge</p>
+        <div class="stats-row">
+          <div class="stat"><strong>₹14.5 Cr</strong><span>Guide Price</span></div>
+          <div class="stat"><strong>8.6%</strong><span>Est. Yield</span></div>
+          <div class="stat"><strong>Q4 2026</strong><span>Handover</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="residences" style="margin-top:56px;">
+      <div class="section-head">
+        <div>
+          <span class="eyebrow">Curated Inventory</span>
+          <h2 class="serif" style="font-size:34px;">Signature Residences</h2>
+        </div>
+        <div class="filters" id="filterBar">
+          <button class="pill active" data-cat="all">All</button>
+          <button class="pill" data-cat="villa">Villas</button>
+          <button class="pill" data-cat="penthouse">Penthouses</button>
+          <button class="pill" data-cat="waterfront">Waterfront</button>
+        </div>
+      </div>
+      <div class="grid" id="propertyGrid"></div>
+    </section>
+
+    <section id="calculator" style="margin-top:56px;">
+      <div class="calc-box">
+        <div>
+          <span class="eyebrow">Investor Desk</span>
+          <h2 class="serif" style="font-size:32px; margin-bottom:10px;">Interactive EMI &amp; Yield Estimator</h2>
+          <p style="font-size:14px; color:var(--muted); margin-bottom:20px;">Adjust property valuation and down payment to model monthly financing and projected annual rental income.</p>
+          <div class="slider-group">
+            <label>Property Value <span id="valLabel">₹10.0 Cr</span></label>
+            <input type="range" id="propVal" min="4" max="25" step="0.5" value="10" />
+          </div>
+          <div class="slider-group">
+            <label>Down Payment <span id="dpLabel">30%</span></label>
+            <input type="range" id="dpPct" min="15" max="60" step="5" value="30" />
+          </div>
+          <div class="slider-group">
+            <label>Loan Tenure <span id="yrLabel">15 Years</span></label>
+            <input type="range" id="tenureYr" min="5" max="25" step="1" value="15" />
+          </div>
+        </div>
+        <div class="calc-result">
+          <span style="font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:#C4BCB2;">Estimated Monthly EMI (@ 8.5% p.a.)</span>
+          <div class="big serif" id="emiOut">₹6.89 Lakhs</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; padding-top:14px; border-top:1px solid rgba(255,255,255,0.12); margin-bottom:18px;">
+            <div>
+              <div style="font-size:11px; color:#C4BCB2;">Est. Annual Yield (8.2%)</div>
+              <strong id="yieldOut" style="font-size:16px; color:#FFF;">₹82.0 Lakhs/yr</strong>
+            </div>
+            <div>
+              <div style="font-size:11px; color:#C4BCB2;">Loan Principal</div>
+              <strong id="loanOut" style="font-size:16px; color:#FFF;">₹7.00 Cr</strong>
+            </div>
+          </div>
+          <button class="btn" style="background:#E6C27A; color:#1A1612; width:100%;" onclick="openBooking('Investment Dossier Request')">Request Financial Dossier</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const properties = [
+      { title: "Solis Cliffside Villa", loc: "Assagao, North Goa", cat: "villa", price: "₹14.5 Cr", spec: "5 Bed • 7,400 sq.ft", bg: "linear-gradient(135deg, #3C2F23, #1D1711)" },
+      { title: "The Crest Sky Penthouse", loc: "Worli Sea Face, Mumbai", cat: "penthouse", price: "₹22.0 Cr", spec: "4 Bed • Private Terrace", bg: "linear-gradient(135deg, #27323B, #12181D)" },
+      { title: "Casa Veranda Lagoon", loc: "Alibaug Coastline", cat: "waterfront", price: "₹11.2 Cr", spec: "4 Bed • Private Jetty", bg: "linear-gradient(135deg, #243832, #111D19)" },
+      { title: "Aranya Courtyard Manor", loc: "Sadashivanagar, Bengaluru", cat: "villa", price: "₹9.8 Cr", spec: "4 Bed • 6,100 sq.ft", bg: "linear-gradient(135deg, #3D3529, #1A1611)" },
+      { title: "Aurelia Duplex Residence", loc: "Jubilee Hills, Hyderabad", cat: "penthouse", price: "₹12.6 Cr", spec: "4 Bed • Sky Plunge", bg: "linear-gradient(135deg, #322A38, #17121B)" },
+      { title: "Kovalam Horizon Villa", loc: "ECR Coast, Chennai", cat: "waterfront", price: "₹8.9 Cr", spec: "4 Bed • Ocean Front", bg: "linear-gradient(135deg, #253342, #10171F)" }
+    ];
+
+    const grid = document.getElementById('propertyGrid');
+    function renderCards(filter = 'all') {
+      const items = filter === 'all' ? properties : properties.filter(p => p.cat === filter);
+      grid.innerHTML = items.map(p => `
+        <article class="card">
+          <div class="card-thumb" style="background:${p.bg}">
+            <span class="card-badge">${p.cat}</span>
+            <div style="font-size:12px; opacity:0.85;">${p.spec}</div>
+          </div>
+          <div class="card-body">
+            <h3 class="serif">${p.title}</h3>
+            <div class="card-loc">${p.loc}</div>
+            <div class="card-meta">
+              <span class="price">${p.price}</span>
+              <button class="btn-outline" style="padding:6px 12px; font-size:12px;" onclick="openBooking('${p.title}')">Inspect</button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+    renderCards();
+
+    document.getElementById('filterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.pill');
+      if (!btn) return;
+      document.querySelectorAll('.pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderCards(btn.dataset.cat);
+    });
+
+    function updateCalc() {
+      const cr = parseFloat(document.getElementById('propVal').value);
+      const dp = parseFloat(document.getElementById('dpPct').value);
+      const yr = parseInt(document.getElementById('tenureYr').value, 10);
+      document.getElementById('valLabel').textContent = `₹${cr.toFixed(1)} Cr`;
+      document.getElementById('dpLabel').textContent = `${dp}%`;
+      document.getElementById('yrLabel').textContent = `${yr} Years`;
+
+      const loanCr = cr * (1 - dp / 100);
+      const P = loanCr * 1e7;
+      const r = 0.085 / 12;
+      const n = yr * 12;
+      const emi = (P * r * Math.pow(1 + r, n)) / (Math.pow(1 + r, n) - 1);
+      const emiLakhs = emi / 1e5;
+      const yieldLakhs = cr * 100 * 0.082;
+
+      document.getElementById('emiOut').textContent = `₹${emiLakhs.toFixed(2)} Lakhs`;
+      document.getElementById('yieldOut').textContent = `₹${yieldLakhs.toFixed(1)} Lakhs/yr`;
+      document.getElementById('loanOut').textContent = `₹${loanCr.toFixed(2)} Cr`;
+    }
+    ['propVal', 'dpPct', 'tenureYr'].forEach(id => document.getElementById(id).addEventListener('input', updateCalc));
+    updateCalc();
+
+    function openBooking(subject) {
+      const toast = document.getElementById('toast');
+      toast.textContent = `Concierge request queued for: ${subject}`;
+      toast.style.display = 'block';
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { toast.style.display = 'none'; }, 2800);
+    }
+  </script>
+</body>
+</html>
