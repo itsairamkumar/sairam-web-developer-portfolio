@@ -20,7 +20,7 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
       indexLabel: "01",
       clientName: "Cafe & Restaurant Management",
       projectTitle: "Live POS, Table Orders & Kitchen Operations Web App",
-      category: "Hospitality",
+      category: "FoodTech",
       year: "2026",
       liveUrl: "https://script.google.com/macros/s/AKfycbyr5EqdkOuwIyggMsh2clVaka-meqlaMymkMoj4AOzNnFbc1A3A90WiwVA9XnXhLQc/exec",
       previewSrc: "https://script.google.com/macros/s/AKfycbyr5EqdkOuwIyggMsh2clVaka-meqlaMymkMoj4AOzNnFbc1A3A90WiwVA9XnXhLQc/exec",
