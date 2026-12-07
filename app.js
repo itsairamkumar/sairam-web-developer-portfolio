@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const STORAGE_KEY = 'sairam_studio_clients_v7';
+  const STORAGE_KEY = 'sairam_studio_clients_v9';
   const WA_NUMBER = '917504541161';
   const baseConfig = window.SAIRAM_PORTFOLIO_CONFIG || { brand: {}, clients: [] };
   const brand = baseConfig.brand;
@@ -109,6 +109,9 @@
     const featured = clients.slice(0, INITIAL_LIMIT);
     const defaultClient = featured.find((c) => c.id === 'a1-fitness-bbsr') || featured[0];
     const tabLabels = {
+      'client-1796624164797': '3D Portfolio',
+      'client-1796622092162': '2D Portfolio',
+      'client-1796609635005': 'Food Ordering',
       'cafe-restaurant-management': 'Cafe App',
       'start-a-youtube-channel': 'YouTube',
       'a1-fitness-bbsr': 'A1 Fitness'
@@ -278,6 +281,7 @@
           <div class="card-badges-row">
             <span class="cat-badge">${escapeHtml(c.category)}</span>
             ${c.seoOptimized !== false ? '<span class="seo-badge">✓ Google SEO</span>' : ''}
+            <span class="proof-tag">${escapeHtml(c.turnaround || (c.category === 'Invitation' || c.category === 'Portfolio' ? '48h–7d Launch' : 'Live Verified'))}</span>
           </div>
           <h3>${escapeHtml(c.clientName)}</h3>
           <p class="card-tagline">${escapeHtml(c.tagline)}</p>
@@ -344,6 +348,22 @@
     openPreviewAtIndex(idx, device);
   }
 
+  function syncDrawerBookingHref(c) {
+    if (!c) return;
+    const planSel = document.getElementById('drawerPlanSelect');
+    const brandInp = document.getElementById('drawerBrandInput');
+    const planVal = planSel?.value || 'Local Business Website';
+    const customBrand = brandInp?.value.trim();
+    const msg = customBrand
+      ? `Hi Sairam, I want a site for "${customBrand}" in the exact style of "${c.clientName}" (${c.category}) under the "${planVal}" plan.`
+      : `Hi Sairam, I want to book the exact style of "${c.clientName}" (${c.category}) under the "${planVal}" plan.`;
+    const href = waLink(msg);
+    const btn1 = document.getElementById('modalWhatsAppBtn');
+    const btn2 = document.getElementById('buildSimilarBtn');
+    if (btn1) btn1.href = href;
+    if (btn2) btn2.href = href;
+  }
+
   function openPreviewAtIndex(idx, device = 'desktop') {
     if (clients.length === 0) {
       showToast('No client entries available to preview.');
@@ -354,15 +374,20 @@
     const modal = document.getElementById('previewModal');
     const iframe = document.getElementById('modalIframe');
     const guard = document.getElementById('externalGuard');
-    const waHref = waLink(`Hi Sairam, I am viewing "${c.clientName}" (${c.category}) in your Live Preview Studio and want a similar website.`);
 
     setModalDevice(device);
     document.getElementById('modalClientName').textContent = c.clientName;
     document.getElementById('modalClientCat').textContent = `${c.category} • ${c.year || '2026'}`;
     document.getElementById('modalUrlText').textContent = `Sairam Studio Live Preview • ${c.clientName} (${c.category})`;
     document.getElementById('modalExternalLink').href = c.previewSrc || c.liveUrl;
-    document.getElementById('modalWhatsAppBtn').href = waHref;
-    document.getElementById('buildSimilarBtn').href = waHref;
+
+    const planSel = document.getElementById('drawerPlanSelect');
+    if (planSel) {
+      if (c.category === 'Invitation' || c.category === 'Portfolio') planSel.selectedIndex = 0;
+      else if (c.category === 'FoodTech') planSel.selectedIndex = 2;
+      else planSel.selectedIndex = 1;
+    }
+    syncDrawerBookingHref(c);
 
     if (guard) guard.hidden = Boolean(c.isLocalDemo || c.iframeFriendly);
     iframe.src = c.previewSrc || c.liveUrl;
@@ -426,6 +451,9 @@
       btn.addEventListener('click', () => setModalDevice(btn.dataset.device));
     });
 
+    document.getElementById('drawerPlanSelect')?.addEventListener('change', () => syncDrawerBookingHref(clients[currentModalIndex]));
+    document.getElementById('drawerBrandInput')?.addEventListener('input', () => syncDrawerBookingHref(clients[currentModalIndex]));
+
     document.getElementById('previewModal')?.addEventListener('click', (e) => {
       if (e.target.id === 'previewModal') closePreviewModal();
     });
@@ -435,49 +463,51 @@
   const packages = [
     {
       name: "Invitation & Portfolio",
-      desc: "Fully animated invites & portfolios with smooth image slides.",
+      desc: "Animated invites & portfolios with slides.",
       durations: [
-        { key: "1m", label: "1 Month", inr: "₹599", inrExact: "₹599.00", mrpInr: "₹3,599", saveInr: "₹3,000.00 (83%)", usd: "$7", usdExact: "$7.00", mrpUsd: "$43", saveUsd: "$36.00 (84%)" },
-        { key: "1y", label: "1 Year", inr: "₹1,199", inrExact: "₹1,199.00", mrpInr: "₹3,599", saveInr: "₹2,400.00 (67%)", usd: "$15", usdExact: "$15.00", mrpUsd: "$43", saveUsd: "$28.00 (65%)" },
-        { key: "life", label: "Lifetime", inr: "₹1,999", inrExact: "₹1,999.00", mrpInr: "₹3,599", saveInr: "₹1,600.00 (44%)", usd: "$25", usdExact: "$25.00", mrpUsd: "$43", saveUsd: "$18.00 (42%)" }
+        { key: "1m", label: "1 Month", inr: "₹599", mrpInr: "₹3,599", saveInr: "Save ₹3,000 · 83% Off", usd: "$7", mrpUsd: "$43", saveUsd: "Save $36 · 84% Off" },
+        { key: "1y", label: "1 Year", inr: "₹1,199", mrpInr: "₹3,599", saveInr: "Save ₹2,400 · 67% Off", usd: "$15", mrpUsd: "$43", saveUsd: "Save $28 · 65% Off" },
+        { key: "life", label: "Lifetime", inr: "₹1,999", mrpInr: "₹3,599", saveInr: "Save ₹1,600 · 44% Off", usd: "$25", mrpUsd: "$43", saveUsd: "Save $18 · 42% Off" }
       ],
       items: [
-        "Fully Animated Sections & Smooth Image Slider",
-        "Custom Share Link + RSVP / WhatsApp Button",
-        "Flexible 1 Month, 1 Year & Lifetime Plans"
+        "Animated Sections & Smooth Image Slider",
+        "Custom Share Link + RSVP / WhatsApp CTA",
+        "1 Month, 1 Year & Lifetime Options"
       ]
     },
     {
       name: "Local Business Website",
+      subtag: "ONE-TIME BUILD · 5–7 DAYS",
       inr: "₹4,999",
       mrpInr: "₹9,999",
-      saveInr: "₹5,000.00 (50%)",
+      saveInr: "Save ₹5,000 · 50% Off",
       usd: "$69",
       mrpUsd: "$129",
-      saveUsd: "$60.00 (47%)",
+      saveUsd: "Save $60 · 47% Off",
       unit: "/ project",
       featured: true,
-      desc: "For clinics, gyms, cafes, salons & local brands.",
+      desc: "Clinics, gyms, cafes, salons & local brands.",
       items: [
-        "Fast Mobile-First Website + Google Maps",
+        "Mobile-First Website + Google Maps",
         "Local Google SEO Schema & Meta Setup",
-        "Direct WhatsApp Lead Funnel + Source Code"
+        "Direct WhatsApp Leads + Source Code"
       ]
     },
     {
       name: "Growth Brand & Custom App",
+      subtag: "WEB APP + MOBILE · 10–14 DAYS",
       inr: "₹14,999+",
       mrpInr: "₹24,999",
-      saveInr: "₹10,000.00 (40%)",
+      saveInr: "Save ₹10,000 · 40% Off",
       usd: "$189+",
       mrpUsd: "$299",
-      saveUsd: "$110.00 (37%)",
+      saveUsd: "Save $110 · 37% Off",
       unit: "/ project",
-      desc: "Growth websites, custom web apps & mobile UI.",
+      desc: "Growth sites, web apps & mobile UI.",
       items: [
-        "Custom Web Application & Mobile Experience",
-        "Interactive Booking, Dashboards & Calculators",
-        "100/100 Speed QA, SEO & Full Ownership"
+        "Custom Web Application & Mobile UI",
+        "Interactive Booking, Cart & Calculators",
+        "100/100 Speed QA, SEO & Ownership"
       ]
     }
   ];
@@ -493,18 +523,17 @@
         : null;
 
       const amt = selDur ? (isInr ? selDur.inr : selDur.usd) : (isInr ? p.inr : p.usd);
-      const exactAmt = selDur ? (isInr ? selDur.inrExact : selDur.usdExact) : amt;
       const mrp = selDur ? (isInr ? selDur.mrpInr : selDur.mrpUsd) : (isInr ? p.mrpInr : p.mrpUsd);
       const saveText = selDur ? (isInr ? selDur.saveInr : selDur.saveUsd) : (isInr ? p.saveInr : p.saveUsd);
       const unitLabel = selDur ? `/ ${selDur.label.toLowerCase()}` : (p.unit || '/ project');
 
-      const durationTabs = p.durations ? `
+      const headSlot = p.durations ? `
         <div class="duration-switch" role="group" aria-label="Select plan duration">
           ${p.durations.map((d) => `
             <button type="button" class="dur-btn ${d.key === selDur.key ? 'active' : ''}" data-dur="${escapeHtml(d.key)}">${escapeHtml(d.label)}</button>
           `).join('')}
         </div>
-      ` : '';
+      ` : `<div class="price-subtag mono">${escapeHtml(p.subtag || 'ONE-TIME PROJECT')}</div>`;
 
       const msgLabel = selDur ? `${p.name} — ${selDur.label} (${amt})` : `${p.name} (${amt})`;
       const href = waLink(`Hi Sairam, I am interested in the "${msgLabel}" plan from your portfolio.`);
@@ -513,13 +542,13 @@
         <article class="price-card ${p.featured ? 'featured' : ''}">
           ${p.featured ? '<span class="pop-tag">POPULAR</span>' : ''}
           <h3>${escapeHtml(p.name)}</h3>
-          ${durationTabs}
+          ${headSlot}
           <div class="price-amount">
             <span>${escapeHtml(amt)}</span>
             ${mrp ? `<s class="price-mrp">${escapeHtml(mrp)}</s>` : ''}
             <small>${escapeHtml(unitLabel)}</small>
           </div>
-          ${saveText ? `<div class="price-save-line">Current price: ${escapeHtml(exactAmt)} · You Save: ${escapeHtml(saveText)}</div>` : ''}
+          ${saveText ? `<div class="price-save-line">${escapeHtml(saveText)}</div>` : ''}
           <p class="price-desc">${escapeHtml(p.desc)}</p>
           <ul class="price-list">${p.items.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>
           <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="${p.featured ? 'btn-primary' : 'btn-outline'} btn-sm" style="margin-top:auto;">
@@ -528,6 +557,128 @@
         </article>
       `;
     }).join('');
+  }
+
+  // --- Instant Project Cost Estimator ---
+  const estConfig = {
+    invite: {
+      name: 'Invitation / Portfolio',
+      tierLabel: '2. Validity & Hosting Plan',
+      tiers: [
+        { key: '1m', label: '1 Month', inr: 599, mrpInr: 3599, usd: 7, mrpUsd: 43, time: '24 Hours · Animations + Image Slider' },
+        { key: '1y', label: '1 Year', inr: 1199, mrpInr: 3599, usd: 15, mrpUsd: 43, time: '24 Hours · Priority Year Hosting' },
+        { key: 'life', label: 'Lifetime', inr: 1999, mrpInr: 3599, usd: 25, mrpUsd: 43, time: '48-72 Hours · Full Ownership' }
+      ]
+    },
+    local: {
+      name: 'Local Business Website',
+      tierLabel: '2. Business Website Scope',
+      tiers: [
+        { key: 'starter', label: 'Starter (3 Pages)', inr: 4999, mrpInr: 9999, usd: 69, mrpUsd: 129, time: '5-7 Days · Google Maps + WhatsApp' },
+        { key: 'pro', label: 'Pro SEO (5 Pages)', inr: 7999, mrpInr: 14999, usd: 109, mrpUsd: 199, time: '7-10 Days · Full Local Schema' },
+        { key: 'booking', label: 'Lead + Booking Flow', inr: 10999, mrpInr: 19999, usd: 149, mrpUsd: 249, time: '10 Days · Inquiry & Slot System' }
+      ]
+    },
+    growth: {
+      name: 'Growth / Custom App',
+      tierLabel: '2. Application Complexity',
+      tiers: [
+        { key: 'brand', label: 'Growth Site UI', inr: 14999, mrpInr: 24999, usd: 189, mrpUsd: 299, time: '10-12 Days · 100 Speed & SEO' },
+        { key: 'webapp', label: 'Web App + Mobile', inr: 24999, mrpInr: 39999, usd: 329, mrpUsd: 499, time: '14 Days · Interactive Tools & Mobile QA' },
+        { key: 'portal', label: 'Full-Stack Portal', inr: 44999, mrpInr: 69999, usd: 599, mrpUsd: 899, time: '18-24 Days · Database + Admin Panel' }
+      ]
+    }
+  };
+  const estDomains = [
+    { key: 'none', label: 'Free Subdomain', inr: 0, usd: 0, text: '' },
+    { key: 'in', label: '.in Domain', inr: 1199, usd: 15, text: ' + .in Domain & Search Console' },
+    { key: 'com', label: '.com Domain', inr: 1899, usd: 23, text: ' + .com Domain & Search Console' }
+  ];
+  let estType = 'invite';
+  let estTierKey = '1m';
+  let estDomainKey = 'none';
+
+  function renderEstimator() {
+    const typeWrap = document.getElementById('estTypePills');
+    const tierWrap = document.getElementById('estTierPills');
+    const domWrap = document.getElementById('estDomainPills');
+    const tierLabel = document.getElementById('estTierLabel');
+    const brkLabel = document.getElementById('estBreakdownLabel');
+    const brkBase = document.getElementById('estBreakdownBase');
+    const brkDom = document.getElementById('estBreakdownDom');
+    const totalEl = document.getElementById('estTotalVal');
+    const saveEl = document.getElementById('estSaveBadge');
+    const metaEl = document.getElementById('estDeliveryMeta');
+    const waBtn = document.getElementById('estBookWaBtn');
+    if (!typeWrap || !tierWrap) return;
+
+    const cfg = estConfig[estType] || estConfig.invite;
+    if (!cfg.tiers.some((t) => t.key === estTierKey)) estTierKey = cfg.tiers[0].key;
+    const tier = cfg.tiers.find((t) => t.key === estTierKey) || cfg.tiers[0];
+    const dom = estDomains.find((d) => d.key === estDomainKey) || estDomains[0];
+
+    typeWrap.querySelectorAll('.est-pill').forEach((btn) => {
+      btn.classList.toggle('active', btn.dataset.estType === estType);
+    });
+    if (tierLabel) tierLabel.textContent = cfg.tierLabel;
+    tierWrap.innerHTML = cfg.tiers.map((t) => `
+      <button type="button" class="est-pill ${t.key === tier.key ? 'active' : ''}" data-est-tier="${escapeHtml(t.key)}">${escapeHtml(t.label)}</button>
+    `).join('');
+
+    const isInr = activeCurrency === 'INR';
+    if (domWrap) {
+      domWrap.innerHTML = estDomains.map((d) => {
+        const fee = isInr ? d.inr : d.usd;
+        const labelText = fee === 0 ? d.label : `${d.label} (${isInr ? `+₹${fee.toLocaleString('en-IN')}/yr` : `+$${fee}/yr`})`;
+        return `<button type="button" class="est-pill ${d.key === dom.key ? 'active' : ''}" data-est-dom="${escapeHtml(d.key)}">${escapeHtml(labelText)}</button>`;
+      }).join('');
+    }
+
+    const baseAmt = isInr ? tier.inr : tier.usd;
+    const addonAmt = isInr ? dom.inr : dom.usd;
+    const total = baseAmt + addonAmt;
+    const mrp = (isInr ? tier.mrpInr : tier.mrpUsd) + addonAmt;
+    const save = Math.max(0, mrp - total);
+    const pct = mrp > 0 ? Math.round((save / mrp) * 100) : 0;
+
+    const fmtBase = isInr ? `₹${baseAmt.toLocaleString('en-IN')}` : `$${baseAmt.toLocaleString('en-US')}`;
+    const fmtDom = addonAmt === 0 ? 'Free' : (isInr ? `+₹${addonAmt.toLocaleString('en-IN')}/yr` : `+$${addonAmt}/yr`);
+    const formattedTotal = isInr ? `₹${total.toLocaleString('en-IN')}` : `$${total.toLocaleString('en-US')}`;
+    const formattedSave = isInr ? `₹${save.toLocaleString('en-IN')}` : `$${save.toLocaleString('en-US')}`;
+
+    if (brkLabel) brkLabel.textContent = `${cfg.name} (${tier.label})`;
+    if (brkBase) brkBase.textContent = fmtBase;
+    if (brkDom) brkDom.textContent = fmtDom;
+    if (totalEl) totalEl.textContent = formattedTotal;
+    if (saveEl) saveEl.textContent = `Save ${formattedSave} (${pct}%)`;
+    if (metaEl) metaEl.textContent = `Delivery: ${tier.time}${dom.text}`;
+    if (waBtn) {
+      const domLabel = dom.key === 'none' ? 'Free Subdomain (Included)' : `${dom.label} (${isInr ? `+₹${addonAmt}/yr` : `+$${addonAmt}/yr`})`;
+      const msg = `Hi Sairam, I calculated a quote on your portfolio:\n• Category: ${cfg.name}\n• Plan: ${tier.label}\n• Domain & Search Console: ${domLabel}\n• Estimated Total: ${formattedTotal}`;
+      waBtn.href = waLink(msg);
+    }
+  }
+
+  function initEstimator() {
+    document.getElementById('estTypePills')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-est-type]');
+      if (!btn) return;
+      estType = btn.dataset.estType;
+      renderEstimator();
+    });
+    document.getElementById('estTierPills')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-est-tier]');
+      if (!btn) return;
+      estTierKey = btn.dataset.estTier;
+      renderEstimator();
+    });
+    document.getElementById('estDomainPills')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-est-dom]');
+      if (!btn) return;
+      estDomainKey = btn.dataset.estDom;
+      renderEstimator();
+    });
+    renderEstimator();
   }
 
   function initCurrencyToggle() {
@@ -540,6 +691,7 @@
         btn.classList.add('active');
         activeCurrency = btn.dataset.cur;
         renderPricing();
+        renderEstimator();
       });
     }
 
@@ -562,6 +714,7 @@
           <div class="testi-author">
             <strong>${escapeHtml(c.testimonial.author)}</strong>
             <span>${escapeHtml(c.testimonial.role)} • ${escapeHtml(c.category)}</span>
+            <span class="testi-verified">✓ Verified Live Build • Google SEO</span>
           </div>
         </article>
       `).join('');
@@ -814,6 +967,7 @@
     renderFilters();
     renderClientsGrid();
     renderPricing();
+    initEstimator();
     initCurrencyToggle();
     renderTestimonialsAndRefs();
     initPreviewModalControls();
