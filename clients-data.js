@@ -11,7 +11,7 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   "clients": [
     {
       "id": "client-1796609635005",
-      "clientName": "Online Food Ordering",
+      "clientName": "Food Delivery",
       "projectTitle": "Restaurant Online Ordering, Kitchen Display & Delivery POS",
       "category": "FoodTech",
       "year": "2026",
