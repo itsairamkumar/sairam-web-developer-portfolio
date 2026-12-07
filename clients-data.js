@@ -10,8 +10,51 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1796624164797",
+      "clientName": "3D Portfolio",
+      "projectTitle": "3D Interactive Developer Portfolio & Spatial Experience",
+      "category": "Portfolio",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/3d-interactive-developer-portfolio/",
+      "previewSrc": "https://itsairamkumar.github.io/3d-interactive-developer-portfolio/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "Immersive 3D interactive developer portfolio showcasing projects, skills, and live demos with spatial web navigation.",
+      "description": "3D Interactive Developer Portfolio & Spatial Experience engineered for 3D Portfolio. Immersive 3D interactive developer portfolio showcasing projects, skills, and live demos with spatial web navigation.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "3D Interactive UI",
+        "Spatial Controls",
+        "Responsive Dev",
+        "Live Preview"
+      ],
+      "metrics": [
+        {
+          "label": "Experience",
+          "value": "3D Interactive"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "3D Portfolio partnered with Sairam Studio to launch 3D Interactive Developer Portfolio & Spatial Experience.",
+        "author": "3D Portfolio",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1796622092162",
-      "clientName": "2D Portfolio",
+      "clientName": "2D Interactive Dev Portfolio",
       "projectTitle": "2D Interactive Developer Portfolio & Creative",
       "category": "Portfolio",
       "year": "2026",
