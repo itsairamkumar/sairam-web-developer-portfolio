@@ -10,8 +10,51 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1796622092162",
+      "clientName": "2D Portfolio",
+      "projectTitle": "2D Interactive Developer Portfolio & Creative",
+      "category": "Portfolio",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/2d-interactive-developer-portfolio/",
+      "previewSrc": "https://itsairamkumar.github.io/2d-interactive-developer-portfolio/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "Interactive 2D developer portfolio showcasing skills, projects, and live demos through an engaging, playful web experience.",
+      "description": "2D Interactive Developer Portfolio & Creative engineered for 2D Interactive Dev Portfolio. Interactive 2D developer portfolio showcasing skills, projects, and live demos through an engaging, playful web experience.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "2D Interactive UI",
+        "Custom Animations",
+        "Responsive Dev",
+        "Live Preview"
+      ],
+      "metrics": [
+        {
+          "label": "Experience",
+          "value": "2D Interactive"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "2D Interactive Dev Portfolio partnered with Sairam Studio to launch 2D Interactive Developer Portfolio & Creative.",
+        "author": "2D Interactive Dev Portfolio",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1796609635005",
-      "clientName": "Food Delivery",
+      "clientName": "Online Food Ordering",
       "projectTitle": "Restaurant Online Ordering, Kitchen Display & Delivery POS",
       "category": "FoodTech",
       "year": "2026",
@@ -48,7 +91,7 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
       ],
       "testimonial": {
         "quote": "Online Food Ordering partnered with Sairam Studio to launch Restaurant Online Ordering, Kitchen Display & Delivery POS.",
-        "author": "Food Delivery",
+        "author": "Online Food Ordering",
         "role": "Verified Client"
       }
     },
