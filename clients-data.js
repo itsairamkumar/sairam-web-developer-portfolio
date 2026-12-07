@@ -48,7 +48,7 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
       ],
       "testimonial": {
         "quote": "Online Food Ordering partnered with Sairam Studio to launch Restaurant Online Ordering, Kitchen Display & Delivery POS.",
-        "author": "Online Food Ordering",
+        "author": "Food Delivery",
         "role": "Verified Client"
       }
     },
