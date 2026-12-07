@@ -54,7 +54,7 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
     },
     {
       "id": "client-1796622092162",
-      "clientName": "2D Interactive Dev Portfolio",
+      "clientName": "2D Portfolio",
       "projectTitle": "2D Interactive Developer Portfolio & Creative",
       "category": "Portfolio",
       "year": "2026",
@@ -91,7 +91,7 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
       ],
       "testimonial": {
         "quote": "2D Interactive Dev Portfolio partnered with Sairam Studio to launch 2D Interactive Developer Portfolio & Creative.",
-        "author": "2D Interactive Dev Portfolio",
+        "author": "2D Portfolio",
         "role": "Verified Client"
       }
     },
