@@ -12,6 +12,7 @@
   let activeCategory = clients.length > INITIAL_LIMIT ? 'Featured' : 'All';
   let searchQuery = '';
   let activeCurrency = 'INR';
+  let activePlanDuration = '1m';
   let currentModalIndex = 0;
   let activeHeroClientId = null;
   let lastFocusedEl = null;
@@ -430,43 +431,95 @@
     });
   }
 
-  // --- Pricing Section (Direct WhatsApp CTAs) ---
+  // --- Pricing Section (Interactive Validity Switch + Direct WhatsApp CTAs) ---
   const packages = [
     {
-      name: "Business Flagship",
-      inr: "₹24,999",
-      usd: "$390",
-      desc: "For clinics, cafes, gyms & local brands.",
-      items: ["Up to 5 Animated Responsive Pages", "Google SEO Schema & WhatsApp Funnel", "10-Day Delivery + Source Ownership"]
+      name: "Invitation & Portfolio",
+      desc: "Fully animated invites & portfolios with smooth image slides.",
+      durations: [
+        { key: "1m", label: "1 Month", inr: "₹599", inrExact: "₹599.00", mrpInr: "₹3,599", saveInr: "₹3,000.00 (83%)", usd: "$7", usdExact: "$7.00", mrpUsd: "$43", saveUsd: "$36.00 (84%)" },
+        { key: "1y", label: "1 Year", inr: "₹1,199", inrExact: "₹1,199.00", mrpInr: "₹3,599", saveInr: "₹2,400.00 (67%)", usd: "$15", usdExact: "$15.00", mrpUsd: "$43", saveUsd: "$28.00 (65%)" },
+        { key: "life", label: "Lifetime", inr: "₹1,999", inrExact: "₹1,999.00", mrpInr: "₹3,599", saveInr: "₹1,600.00 (44%)", usd: "$25", usdExact: "$25.00", mrpUsd: "$43", saveUsd: "$18.00 (42%)" }
+      ],
+      items: [
+        "Fully Animated Sections & Smooth Image Slider",
+        "Custom Share Link + RSVP / WhatsApp Button",
+        "Flexible 1 Month, 1 Year & Lifetime Plans"
+      ]
     },
     {
-      name: "Growth Brand",
-      inr: "₹49,999",
-      usd: "$750",
+      name: "Local Business Website",
+      inr: "₹4,999",
+      mrpInr: "₹9,999",
+      saveInr: "₹5,000.00 (50%)",
+      usd: "$69",
+      mrpUsd: "$129",
+      saveUsd: "$60.00 (47%)",
+      unit: "/ project",
       featured: true,
-      desc: "For SaaS, Real Estate, FinTech & D2C.",
-      items: ["Custom Interactive Calculators / Cart", "Full Google SEO & Search Console Setup", "14-Day Delivery + 30-Day Support"]
+      desc: "For clinics, gyms, cafes, salons & local brands.",
+      items: [
+        "Fast Mobile-First Website + Google Maps",
+        "Local Google SEO Schema & Meta Setup",
+        "Direct WhatsApp Lead Funnel + Source Code"
+      ]
     },
     {
-      name: "Custom Web App",
-      inr: "₹95,000+",
-      usd: "$1,450+",
-      desc: "Full-stack portals, APIs & dashboards.",
-      items: ["Frontend + Backend & SQL Database", "Auth, Admin Panels & Cloud Deploy", "Dedicated Engineering Sprint"]
+      name: "Growth Brand & Custom App",
+      inr: "₹14,999+",
+      mrpInr: "₹24,999",
+      saveInr: "₹10,000.00 (40%)",
+      usd: "$189+",
+      mrpUsd: "$299",
+      saveUsd: "$110.00 (37%)",
+      unit: "/ project",
+      desc: "Growth websites, custom web apps & mobile UI.",
+      items: [
+        "Custom Web Application & Mobile Experience",
+        "Interactive Booking, Dashboards & Calculators",
+        "100/100 Speed QA, SEO & Full Ownership"
+      ]
     }
   ];
 
   function renderPricing() {
     const grid = document.getElementById('pricingGrid');
     if (!grid) return;
+    const isInr = activeCurrency === 'INR';
+
     grid.innerHTML = packages.map((p) => {
-      const amt = activeCurrency === 'INR' ? p.inr : p.usd;
-      const href = waLink(`Hi Sairam, I am interested in the "${p.name}" (${amt}) package from your portfolio.`);
+      const selDur = p.durations
+        ? (p.durations.find((d) => d.key === activePlanDuration) || p.durations[0])
+        : null;
+
+      const amt = selDur ? (isInr ? selDur.inr : selDur.usd) : (isInr ? p.inr : p.usd);
+      const exactAmt = selDur ? (isInr ? selDur.inrExact : selDur.usdExact) : amt;
+      const mrp = selDur ? (isInr ? selDur.mrpInr : selDur.mrpUsd) : (isInr ? p.mrpInr : p.mrpUsd);
+      const saveText = selDur ? (isInr ? selDur.saveInr : selDur.saveUsd) : (isInr ? p.saveInr : p.saveUsd);
+      const unitLabel = selDur ? `/ ${selDur.label.toLowerCase()}` : (p.unit || '/ project');
+
+      const durationTabs = p.durations ? `
+        <div class="duration-switch" role="group" aria-label="Select plan duration">
+          ${p.durations.map((d) => `
+            <button type="button" class="dur-btn ${d.key === selDur.key ? 'active' : ''}" data-dur="${escapeHtml(d.key)}">${escapeHtml(d.label)}</button>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const msgLabel = selDur ? `${p.name} — ${selDur.label} (${amt})` : `${p.name} (${amt})`;
+      const href = waLink(`Hi Sairam, I am interested in the "${msgLabel}" plan from your portfolio.`);
+
       return `
         <article class="price-card ${p.featured ? 'featured' : ''}">
           ${p.featured ? '<span class="pop-tag">POPULAR</span>' : ''}
           <h3>${escapeHtml(p.name)}</h3>
-          <div class="price-amount">${escapeHtml(amt)} <small>/ project</small></div>
+          ${durationTabs}
+          <div class="price-amount">
+            <span>${escapeHtml(amt)}</span>
+            ${mrp ? `<s class="price-mrp">${escapeHtml(mrp)}</s>` : ''}
+            <small>${escapeHtml(unitLabel)}</small>
+          </div>
+          ${saveText ? `<div class="price-save-line">Current price: ${escapeHtml(exactAmt)} · You Save: ${escapeHtml(saveText)}</div>` : ''}
           <p class="price-desc">${escapeHtml(p.desc)}</p>
           <ul class="price-list">${p.items.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>
           <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="${p.featured ? 'btn-primary' : 'btn-outline'} btn-sm" style="margin-top:auto;">
@@ -479,13 +532,21 @@
 
   function initCurrencyToggle() {
     const toggle = document.getElementById('currencyToggle');
-    if (!toggle) return;
-    toggle.addEventListener('click', (e) => {
-      const btn = e.target.closest('button');
+    if (toggle) {
+      toggle.addEventListener('click', (e) => {
+        const btn = e.target.closest('button');
+        if (!btn) return;
+        toggle.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCurrency = btn.dataset.cur;
+        renderPricing();
+      });
+    }
+
+    document.getElementById('pricingGrid')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.dur-btn');
       if (!btn) return;
-      toggle.querySelectorAll('button').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      activeCurrency = btn.dataset.cur;
+      activePlanDuration = btn.dataset.dur;
       renderPricing();
     });
   }
