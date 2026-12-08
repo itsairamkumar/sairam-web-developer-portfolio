@@ -10,6 +10,53 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1796719097520",
+      "clientName": "Payroll Portal",
+      "projectTitle": "Regional Attendance, Leave & Automated Payroll Portal",
+      "category": "SaaS & Tech",
+      "year": "2026",
+      "liveUrl": "https://script.google.com/macros/s/AKfycbyJQwrzjTav45LyQtYY83UdgVfdcaXhpf3bBr1RMDX-DnBvvU8FMU9K6nf-TeK5Qr8/exec",
+      "previewSrc": "https://script.google.com/macros/s/AKfycbyJQwrzjTav45LyQtYY83UdgVfdcaXhpf3bBr1RMDX-DnBvvU8FMU9K6nf-TeK5Qr8/exec",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "Geo-verified regional attendance, smart leave approvals, SHA-256 RBAC security, and automated payroll across 5 India hubs.",
+      "description": "Regional Attendance, Leave & Automated Payroll Portal engineered for Payroll Portal. Geo-verified regional attendance, smart leave approvals, SHA-256 RBAC security, and automated payroll across 5 India hubs.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "SHA-256 Auth",
+        "Auto Payroll",
+        "Region Analytics",
+        "Sheet Setup"
+      ],
+      "demoAccess": {
+        "userId": "a.sairam.edu@gmail.com",
+        "password": "admin123456"
+      },
+      "metrics": [
+        {
+          "label": "India Hubs",
+          "value": "5 Hubs · RBAC"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "Payroll Portal partnered with Sairam Studio to launch Regional Attendance, Leave & Automated Payroll Portal.",
+        "author": "Payroll Portal",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1796624164797",
       "clientName": "3D Portfolio",
       "projectTitle": "3D Interactive Developer Portfolio & Spatial Experience",

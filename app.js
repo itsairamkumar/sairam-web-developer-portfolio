@@ -281,6 +281,7 @@
           <div class="card-badges-row">
             <span class="cat-badge">${escapeHtml(c.category)}</span>
             ${c.seoOptimized !== false ? '<span class="seo-badge">✓ Google SEO</span>' : ''}
+            ${c.demoAccess && (c.demoAccess.userId || c.demoAccess.password) ? '<span class="proof-tag">Demo Login Included</span>' : ''}
             <span class="proof-tag">${escapeHtml(c.turnaround || (c.category === 'Invitation' || c.category === 'Portfolio' ? '48h–7d Launch' : 'Live Verified'))}</span>
           </div>
           <h3>${escapeHtml(c.clientName)}</h3>
@@ -390,6 +391,23 @@
     syncDrawerBookingHref(c);
 
     if (guard) guard.hidden = Boolean(c.isLocalDemo || c.iframeFriendly);
+
+    const demoBar = document.getElementById('modalDemoBar');
+    if (demoBar) {
+      const da = c.demoAccess;
+      if (da && (da.userId || da.password)) {
+        demoBar.hidden = false;
+        demoBar.innerHTML = `
+          <strong>Demo Login:</strong>
+          ${da.userId ? `<span class="demo-cred-pill"><span>ID:</span><code>${escapeHtml(da.userId)}</code><button type="button" class="copy-cred-btn" data-copy="${escapeHtml(da.userId)}" data-label="Demo User ID">Copy</button></span>` : ''}
+          ${da.password ? `<span class="demo-cred-pill"><span>Pass:</span><code>${escapeHtml(da.password)}</code><button type="button" class="copy-cred-btn" data-copy="${escapeHtml(da.password)}" data-label="Demo Password">Copy</button></span>` : ''}
+        `;
+      } else {
+        demoBar.hidden = true;
+        demoBar.innerHTML = '';
+      }
+    }
+
     iframe.src = c.previewSrc || c.liveUrl;
 
     document.getElementById('drawerCat').textContent = c.category;
@@ -453,6 +471,18 @@
 
     document.getElementById('drawerPlanSelect')?.addEventListener('change', () => syncDrawerBookingHref(clients[currentModalIndex]));
     document.getElementById('drawerBrandInput')?.addEventListener('input', () => syncDrawerBookingHref(clients[currentModalIndex]));
+
+    document.getElementById('modalDemoBar')?.addEventListener('click', (e) => {
+      const btn = e.target.closest('.copy-cred-btn');
+      if (!btn) return;
+      const val = btn.dataset.copy || '';
+      const label = btn.dataset.label || 'Credential';
+      if (navigator.clipboard?.writeText) {
+        navigator.clipboard.writeText(val).then(() => showToast(`${label} copied!`)).catch(() => showToast(`${label}: ${val}`));
+      } else {
+        showToast(`${label}: ${val}`);
+      }
+    });
 
     document.getElementById('previewModal')?.addEventListener('click', (e) => {
       if (e.target.id === 'previewModal') closePreviewModal();
@@ -821,6 +851,8 @@
       const metricValue = document.getElementById('cmsMetricValue').value.trim() || 'Live';
       const deliverablesRaw = document.getElementById('cmsDeliverables').value;
       const deliverables = deliverablesRaw.split(',').map((s) => s.trim()).filter(Boolean);
+      const demoUser = document.getElementById('cmsDemoUser')?.value.trim();
+      const demoPass = document.getElementById('cmsDemoPass')?.value.trim();
 
       const newClient = {
         id: `client-${Date.now()}`,
@@ -840,6 +872,7 @@
         challenge: 'Modernize digital presence and deliver measurable customer conversions.',
         solution: 'Designed and launched a responsive, Google SEO optimized web experience.',
         deliverables: deliverables.length ? deliverables : ['Custom UI', 'Google SEO'],
+        ...(demoUser || demoPass ? { demoAccess: { userId: demoUser, password: demoPass } } : {}),
         metrics: [
           { label: metricLabel, value: metricValue },
           { label: 'Google SEO', value: 'Optimized' },
