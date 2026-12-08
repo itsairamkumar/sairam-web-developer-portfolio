@@ -355,13 +355,6 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .card-actions { display: flex; gap: 6px; align-items: center; margin-top: auto; padding-top: 4px; }
 .card-actions .btn-primary, .card-actions .btn-outline { flex: 1; padding: 6px 10px; font-size: 12px; min-height: 34px; }
-.card-tab-btn {
-  width: 34px; height: 34px; border-radius: 999px; flex-shrink: 0;
-  display: inline-flex; align-items: center; justify-content: center;
-  background: var(--bg-inset); border: 1px solid var(--border); color: var(--ink-soft); font-size: 13px; font-weight: 700;
-  transition: border-color 0.2s, color 0.2s;
-}
-.card-tab-btn:hover { border-color: var(--accent); color: var(--accent); }
 
 /* Swiss Hairline Grids (Capabilities & Process) */
 .hairline-grid {

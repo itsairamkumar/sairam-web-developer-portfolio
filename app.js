@@ -290,7 +290,6 @@
           <div class="card-actions">
             <button type="button" class="btn-primary btn-sm" data-action="open-studio">Live Studio</button>
             <a class="btn-outline btn-sm" href="${escapeHtml(directWa)}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
-            <a class="card-tab-btn" href="${escapeHtml(c.previewSrc || c.liveUrl)}" target="_blank" rel="noopener noreferrer" aria-label="Open ${escapeHtml(c.clientName)} in new tab" title="Open Live in New Tab">↗</a>
           </div>
         </div>
       </article>
@@ -380,7 +379,6 @@
     document.getElementById('modalClientName').textContent = c.clientName;
     document.getElementById('modalClientCat').textContent = `${c.category} • ${c.year || '2026'}`;
     document.getElementById('modalUrlText').textContent = `Sairam Studio Live Preview • ${c.clientName} (${c.category})`;
-    document.getElementById('modalExternalLink').href = c.previewSrc || c.liveUrl;
 
     const planSel = document.getElementById('drawerPlanSelect');
     if (planSel) {
