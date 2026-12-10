@@ -90,7 +90,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 }
 .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
 .brand-mark {
-  width: 34px; height: 34px; border-radius: 20%; flex-shrink: 0;
+  width: 34px; height: 34px; border-radius: 999px; flex-shrink: 0;
   background: linear-gradient(135deg, #0F172A 0%, #312E81 100%);
   color: var(--bg);
   display: grid; place-items: center; font-size: 18px; font-weight: 700;

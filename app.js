@@ -4,8 +4,9 @@
   const STORAGE_KEY = 'sairam_studio_clients_v9';
   const WA_NUMBER = '917504541161';
   const baseConfig = window.SAIRAM_PORTFOLIO_CONFIG || { brand: {}, clients: [] };
-  const brand = baseConfig.brand;
+  const brand = baseConfig.brand || {};
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const IFRAME_SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals';
 
   const INITIAL_LIMIT = 3;
   let clients = loadClients();
@@ -15,18 +16,66 @@
   let activePlanDuration = '1m';
   let currentModalIndex = 0;
   let activeHeroClientId = null;
+  let heroVpObserved = false;
   let lastFocusedEl = null;
 
-  // --- Helpers ---
+  // --- Security & Data Helpers ---
+  function sanitizeUrl(raw, fallback = '') {
+    const val = String(raw ?? '').trim();
+    if (!val) return fallback;
+    try {
+      const base = /^https?:/i.test(window.location.protocol)
+        ? window.location.href
+        : 'https://itsairamkumar.github.io/';
+      const parsed = new URL(val, base);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.href;
+      }
+    } catch (_) { /* invalid URL */ }
+    return fallback;
+  }
+
+  function sanitizeColor(raw, fallback = '#3B5BDB') {
+    const val = String(raw ?? '').trim();
+    return /^#[0-9a-fA-F]{3,8}$/.test(val) ? val : fallback;
+  }
+
+  function normalizeClient(c, idx = 0) {
+    if (!c || typeof c !== 'object') return null;
+    const safeLive = sanitizeUrl(c.liveUrl);
+    const safePrev = sanitizeUrl(c.previewSrc, safeLive);
+    if (!safeLive && !safePrev) return null;
+    const clientName = String(c.clientName ?? '').trim();
+    if (!clientName) return null;
+    return {
+      ...c,
+      id: String(c.id || `client-${idx + 1}`).trim(),
+      clientName,
+      projectTitle: String(c.projectTitle || clientName).trim(),
+      category: String(c.category || 'Corporate').trim(),
+      year: String(c.year || '2026').trim(),
+      liveUrl: safeLive || safePrev,
+      previewSrc: safePrev || safeLive,
+      accent: sanitizeColor(c.accent),
+      tagline: String(c.tagline || '').trim(),
+      deliverables: Array.isArray(c.deliverables) ? c.deliverables.map((d) => String(d)) : [],
+      metrics: Array.isArray(c.metrics) ? c.metrics : []
+    };
+  }
+
   function loadClients() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        if (Array.isArray(parsed)) {
+          const valid = parsed.map(normalizeClient).filter(Boolean);
+          if (valid.length > 0) return valid;
+        }
       }
     } catch (_) { /* ignore storage errors */ }
-    return JSON.parse(JSON.stringify(baseConfig.clients));
+    const defaults = Array.isArray(baseConfig.clients) ? baseConfig.clients : [];
+    return JSON.parse(JSON.stringify(defaults)).map(normalizeClient).filter(Boolean);
   }
 
   function saveClients() {
@@ -42,8 +91,8 @@
   }
 
   function waLink(message) {
-    const num = brand.whatsappNumber || WA_NUMBER;
-    return `https://wa.me/${num}?text=${encodeURIComponent(message)}`;
+    const cleanNum = String(brand.whatsappNumber || WA_NUMBER).replace(/\D/g, '') || WA_NUMBER;
+    return `https://wa.me/${cleanNum}?text=${encodeURIComponent(message)}`;
   }
 
   function showToast(msg) {
@@ -106,20 +155,35 @@
     if (countVal) countVal.textContent = `${String(clients.length).padStart(2, '0')} Verified`;
     if (!container || clients.length === 0) return;
 
-    const featured = clients.slice(0, INITIAL_LIMIT);
-    const defaultClient = featured.find((c) => c.id === 'a1-fitness-bbsr') || featured[0];
-    const tabLabels = {
-      'client-1796624164797': '3D Portfolio',
-      'client-1796622092162': '2D Portfolio',
-      'client-1796609635005': 'Food Ordering',
-      'cafe-restaurant-management': 'Cafe App',
-      'start-a-youtube-channel': 'YouTube',
-      'a1-fitness-bbsr': 'A1 Fitness'
+    const findPinned = (fn) => clients.find(fn);
+    const pinnedHero = [
+      findPinned((c) => /clearfx/i.test(`${c.id} ${c.clientName} ${c.liveUrl}`)),
+      findPinned((c) => /payroll|workforce|geo-camera/i.test(`${c.id} ${c.clientName} ${c.projectTitle} ${c.liveUrl}`)),
+      findPinned((c) => c.id === 'cafe-restaurant-management' || /cafe\s*&\s*restaurant/i.test(c.clientName))
+    ].filter(Boolean);
+
+    const featured = [...pinnedHero];
+    for (const c of clients) {
+      if (featured.length >= INITIAL_LIMIT) break;
+      if (!featured.some((f) => f.id === c.id)) featured.push(c);
+    }
+
+    const defaultClient = featured[0];
+    const getTabLabel = (c) => {
+      if (c.id === 'cafe-restaurant-management' || /cafe\s*&\s*restaurant/i.test(c.clientName)) return 'Cafe & Restaurant';
+      const custom = {
+        'client-1796624164797': '3D Portfolio',
+        'client-1796622092162': '2D Portfolio',
+        'client-1796609635005': 'Food Ordering',
+        'start-a-youtube-channel': 'YouTube',
+        'a1-fitness-bbsr': 'A1 Fitness'
+      };
+      return custom[c.id] || c.clientName;
     };
 
     container.innerHTML = featured.map((c, idx) => `
-      <button type="button" class="stage-pill ${c.id === defaultClient.id ? 'active' : ''}" data-id="${escapeHtml(c.id)}">
-        ${String(idx + 1).padStart(2, '0')} ${escapeHtml(tabLabels[c.id] || c.clientName)}
+      <button type="button" class="stage-pill ${c.id === defaultClient.id ? 'active' : ''}" data-id="${escapeHtml(c.id)}" title="${escapeHtml(c.clientName)}">
+        ${String(idx + 1).padStart(2, '0')} ${escapeHtml(getTabLabel(c))}
       </button>
     `).join('');
 
@@ -135,7 +199,7 @@
       const urlEl = document.getElementById('heroStageUrl');
       const openTabEl = document.getElementById('heroOpenTabLink');
       const mobileDuoBtn = document.getElementById('heroMobileDuoBtn');
-      const targetSrc = c.previewSrc || c.liveUrl;
+      const targetSrc = sanitizeUrl(c.previewSrc || c.liveUrl, 'about:blank');
 
       activeHeroClientId = c.id;
       if (coverCat) coverCat.textContent = c.category.toUpperCase();
@@ -143,7 +207,7 @@
       if (coverDesc) coverDesc.textContent = c.tagline;
 
       const mountHero = () => {
-        if (!iframe) return;
+        if (!iframe || targetSrc === 'about:blank') return;
         if (loadBtn) loadBtn.textContent = 'Loading Live...';
         iframe.src = targetSrc;
         if (viewport) scaleWrap(viewport);
@@ -152,11 +216,13 @@
       if (loadBtn) loadBtn.onclick = mountHero;
       if (coverStudioBtn) coverStudioBtn.onclick = () => openPreviewById(c.id, 'desktop');
       if (mobileDuoBtn) mobileDuoBtn.onclick = () => openPreviewById(c.id, 'mobile');
-      if (openTabEl) openTabEl.href = targetSrc;
+      if (openTabEl) openTabEl.href = targetSrc === 'about:blank' ? '#showcase' : targetSrc;
       if (urlEl) urlEl.textContent = `${c.clientName} • ${c.category}`;
 
       if (iframe) {
         iframe.onload = () => {
+          const curSrc = iframe.getAttribute('src');
+          if (!curSrc || curSrc === 'about:blank') return;
           if (cover) cover.classList.add('loaded');
           if (loadBtn) loadBtn.textContent = '▶ Load Live Preview';
         };
@@ -164,6 +230,9 @@
           if (cover) cover.classList.remove('loaded');
           mountHero();
         } else {
+          if (cover) cover.classList.remove('loaded');
+          if (loadBtn) loadBtn.textContent = '▶ Load Live Preview';
+          iframe.removeAttribute('src');
           iframe.dataset.src = targetSrc;
         }
       }
@@ -171,7 +240,10 @@
 
     setStageClient(defaultClient, false);
     const vp = document.getElementById('heroViewport');
-    if (vp) scaleObserver.observe(vp);
+    if (vp && !heroVpObserved) {
+      scaleObserver.observe(vp);
+      heroVpObserved = true;
+    }
 
     container.onclick = (e) => {
       const btn = e.target.closest('.stage-pill');
@@ -230,6 +302,7 @@
   function renderClientsGrid() {
     const grid = document.getElementById('clientsGrid');
     if (!grid) return;
+    grid.querySelectorAll('.card-iframe-wrap').forEach((w) => scaleObserver.unobserve(w));
     const list = getFilteredClients();
 
     if (list.length === 0) {
@@ -252,8 +325,8 @@
 
     grid.innerHTML = list.map((c, idx) => {
       const directWa = waLink(`Hi Sairam, I checked "${c.clientName}" (${c.category}) on your portfolio and want a similar website for my business.`);
-      const accent = c.accent || '#3B5BDB';
-      const numLabel = c.indexLabel || String(idx + 1).padStart(2, '0');
+      const accent = sanitizeColor(c.accent);
+      const numLabel = String(idx + 1).padStart(2, '0');
       return `
       <article class="client-card" data-id="${escapeHtml(c.id)}" style="--card-accent:${escapeHtml(accent)};">
         <div class="card-preview-top">
@@ -312,9 +385,17 @@
 
       let iframe = wrap.querySelector('iframe');
       if (!iframe) {
+        const safeSrc = sanitizeUrl(client.previewSrc || client.liveUrl);
+        if (!safeSrc) {
+          showToast('Preview URL is unavailable.');
+          return;
+        }
         iframe = document.createElement('iframe');
         iframe.title = `${client.clientName} Live Preview`;
-        iframe.src = client.previewSrc || client.liveUrl;
+        iframe.setAttribute('sandbox', IFRAME_SANDBOX);
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.setAttribute('allow', 'camera; geolocation');
+        iframe.src = safeSrc;
         wrap.prepend(iframe);
         card.classList.add('has-frame', 'interactive-mode');
         requestAnimationFrame(() => scaleWrap(wrap));
@@ -380,10 +461,16 @@
     document.getElementById('modalClientCat').textContent = `${c.category} • ${c.year || '2026'}`;
     document.getElementById('modalUrlText').textContent = `Sairam Studio Live Preview • ${c.clientName} (${c.category})`;
 
+    const cmsModal = document.getElementById('cmsModal');
+    if (cmsModal?.classList.contains('open')) {
+      cmsModal.classList.remove('open');
+      cmsModal.setAttribute('aria-hidden', 'true');
+    }
+
     const planSel = document.getElementById('drawerPlanSelect');
     if (planSel) {
       if (c.category === 'Invitation' || c.category === 'Portfolio') planSel.selectedIndex = 0;
-      else if (c.category === 'FoodTech') planSel.selectedIndex = 2;
+      else if (['FoodTech', 'FinTech', 'SaaS & Tech', 'E-Commerce', 'Healthcare', 'Corporate'].includes(c.category)) planSel.selectedIndex = 2;
       else planSel.selectedIndex = 1;
     }
     syncDrawerBookingHref(c);
@@ -406,7 +493,7 @@
       }
     }
 
-    iframe.src = c.previewSrc || c.liveUrl;
+    iframe.src = sanitizeUrl(c.previewSrc || c.liveUrl, 'about:blank');
 
     document.getElementById('drawerCat').textContent = c.category;
     document.getElementById('drawerTitle').textContent = c.projectTitle;
@@ -450,7 +537,7 @@
     document.getElementById('nextClientBtn')?.addEventListener('click', () => openPreviewAtIndex(currentModalIndex + 1));
     document.getElementById('reloadFrameBtn')?.addEventListener('click', () => {
       const c = clients[currentModalIndex];
-      if (c) document.getElementById('modalIframe').src = c.previewSrc || c.liveUrl;
+      if (c) document.getElementById('modalIframe').src = sanitizeUrl(c.previewSrc || c.liveUrl, 'about:blank');
       showToast('Live preview reloaded');
     });
 
@@ -475,10 +562,26 @@
       if (!btn) return;
       const val = btn.dataset.copy || '';
       const label = btn.dataset.label || 'Credential';
+      const fallbackCopy = () => {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = val;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          const ok = document.execCommand('copy');
+          document.body.removeChild(ta);
+          showToast(ok ? `${label} copied!` : `${label}: ${val}`);
+        } catch (_) {
+          showToast(`${label}: ${val}`);
+        }
+      };
       if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(val).then(() => showToast(`${label} copied!`)).catch(() => showToast(`${label}: ${val}`));
+        navigator.clipboard.writeText(val).then(() => showToast(`${label} copied!`)).catch(fallbackCopy);
       } else {
-        showToast(`${label}: ${val}`);
+        fallbackCopy();
       }
     });
 
@@ -593,8 +696,8 @@
       name: 'Invitation / Portfolio',
       tierLabel: '2. Validity & Hosting Plan',
       tiers: [
-        { key: '1m', label: '1 Month', inr: 599, mrpInr: 3599, usd: 7, mrpUsd: 43, time: '24 Hours · Animations + Image Slider' },
-        { key: '1y', label: '1 Year', inr: 1199, mrpInr: 3599, usd: 15, mrpUsd: 43, time: '24 Hours · Priority Year Hosting' },
+        { key: '1m', label: '1 Month', inr: 599, mrpInr: 3599, usd: 7, mrpUsd: 43, time: '48 Hours · Animations + Image Slider' },
+        { key: '1y', label: '1 Year', inr: 1199, mrpInr: 3599, usd: 15, mrpUsd: 43, time: '48 Hours · Priority Year Hosting' },
         { key: 'life', label: 'Lifetime', inr: 1999, mrpInr: 3599, usd: 25, mrpUsd: 43, time: '48-72 Hours · Full Ownership' }
       ]
     },
@@ -778,6 +881,12 @@
 
   // --- Hidden Owner Studio CMS Modal (Ctrl + Shift + M) ---
   function openCmsModal() {
+    const previewModal = document.getElementById('previewModal');
+    if (previewModal?.classList.contains('open')) {
+      previewModal.classList.remove('open');
+      previewModal.setAttribute('aria-hidden', 'true');
+      document.getElementById('modalIframe').src = 'about:blank';
+    }
     renderCmsList();
     const modal = document.getElementById('cmsModal');
     if (!modal.classList.contains('open')) {
@@ -843,7 +952,12 @@
       const projectTitle = document.getElementById('cmsProjectTitle').value.trim();
       const category = document.getElementById('cmsCategory').value;
       const year = document.getElementById('cmsYear').value.trim() || '2026';
-      const liveUrl = document.getElementById('cmsLiveUrl').value.trim();
+      const liveUrlRaw = document.getElementById('cmsLiveUrl').value.trim();
+      const liveUrl = sanitizeUrl(liveUrlRaw);
+      if (!liveUrl) {
+        showToast('Please enter a valid http:// or https:// website URL.');
+        return;
+      }
       const tagline = document.getElementById('cmsTagline').value.trim();
       const metricLabel = document.getElementById('cmsMetricLabel').value.trim() || 'Status';
       const metricValue = document.getElementById('cmsMetricValue').value.trim() || 'Live';
@@ -903,7 +1017,12 @@
       }
       const delBtn = e.target.closest('[data-cms-del]');
       if (delBtn) {
+        if (clients.length <= 1) {
+          showToast('At least one project must remain in the showcase.');
+          return;
+        }
         const idx = parseInt(delBtn.dataset.cmsDel, 10);
+        if (!Number.isInteger(idx) || idx < 0 || idx >= clients.length) return;
         const removed = clients.splice(idx, 1)[0];
         saveClients();
         refreshAllViews();
@@ -913,13 +1032,15 @@
 
     document.getElementById('resetClientsBtn')?.addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
-      clients = JSON.parse(JSON.stringify(baseConfig.clients));
+      const defaults = Array.isArray(baseConfig.clients) ? baseConfig.clients : [];
+      clients = JSON.parse(JSON.stringify(defaults)).map(normalizeClient).filter(Boolean);
       refreshAllViews();
       showToast('Restored verified live client showcases.');
     });
 
     document.getElementById('exportConfigBtn')?.addEventListener('click', () => {
-      const payload = `window.SAIRAM_PORTFOLIO_CONFIG = ${JSON.stringify({ brand, clients }, null, 2)};\n`;
+      const safeJson = JSON.stringify({ brand, clients }, null, 2).replace(/<\//g, '<\\/');
+      const payload = `window.SAIRAM_PORTFOLIO_CONFIG = ${safeJson};\n`;
       const blob = new Blob([payload], { type: 'application/javascript' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -972,6 +1093,10 @@
       if (e.key === 'Escape') {
         if (previewOpen) closePreviewModal();
         if (cmsOpen) closeCmsModal();
+        if (drawer?.classList.contains('open')) {
+          drawer.classList.remove('open');
+          menuBtn?.setAttribute('aria-expanded', 'false');
+        }
       } else if (e.key === 'Tab' && activeModal) {
         const focusables = [...activeModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((el) => el.offsetParent !== null);
         if (focusables.length === 0) return;
@@ -994,6 +1119,8 @@
 
   // --- Boot ---
   document.addEventListener('DOMContentLoaded', () => {
+    const fontsLink = document.getElementById('googleFontsCss');
+    if (fontsLink) fontsLink.media = 'all';
     renderHeroStageSwitcher();
     renderFilters();
     renderClientsGrid();

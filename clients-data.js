@@ -10,6 +10,49 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1796868800762",
+      "clientName": "ClearFX Reconciler",
+      "projectTitle": "Multi Currency FX Payout & Settlement Reconciler",
+      "category": "FinTech",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/clearfx-multi-currency-payout-reconciler/",
+      "previewSrc": "https://itsairamkumar.github.io/clearfx-multi-currency-payout-reconciler/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "Automated multi currency FX payout verification, fee variance detection, and real time ledger settlement reconciliation web app.",
+      "description": "Multi Currency FX Payout & Settlement Reconciler engineered for ClearFX Reconciler. Automated multi currency FX payout verification, fee variance detection, and real time ledger settlement reconciliation web app.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "FinTech Dashboard",
+        "Multi Currency FX",
+        "Auto Reconciliation",
+        "Responsive QA"
+      ],
+      "metrics": [
+        {
+          "label": "Reconciliation",
+          "value": "Auto Match"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "ClearFX Reconciler partnered with Sairam Studio to launch Multi Currency FX Payout & Settlement Reconciler.",
+        "author": "ClearFX Reconciler",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1796719097520",
       "clientName": "Payroll Portal",
       "projectTitle": "Regional Attendance, Leave & Automated Payroll Portal",
