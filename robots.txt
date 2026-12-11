@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://itsairamkumar.github.io/sairam-web-developer-portfolio/sitemap.xml
+Sitemap: https://itsairamkumar.com/sitemap.xml
