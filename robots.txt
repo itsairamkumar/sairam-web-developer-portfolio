@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://itsairamkumar.com/sitemap.xml
+Sitemap: https://www.itsairamkumar.com/sitemap.xml
