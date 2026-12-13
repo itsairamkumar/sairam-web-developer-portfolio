@@ -10,6 +10,54 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1797129518264",
+      "clientName": "Food2Work",
+      "projectTitle": "Dignified Food Assistance & Voluntary Work Platform",
+      "category": "SaaS & Tech",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/food2work/",
+      "previewSrc": "https://itsairamkumar.github.io/food2work/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "An inclusive social impact platform connecting unconditional food assistance with fair, voluntary daily wage work opportunities, ensuring dignity, privacy and freedom for everyone.",
+      "description": "Dignified Food Assistance & Voluntary Work Platform engineered for Food2Work. An inclusive social impact platform connecting unconditional food assistance with fair, voluntary daily wage work opportunities, ensuring dignity, privacy and freedom for everyone.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "Food Assistance",
+        "Voluntary Work Opportunities",
+        "NGO Coordination",
+        "Local Partner Allocation",
+        "Privacy First Approach"
+      ],
+      "demoAccess": {
+        "userId": "a.sairam.edu@gmail.com",
+        "password": "FoodWork#2026!"
+      },
+      "metrics": [
+        {
+          "label": "Social Impact",
+          "value": "Opportunity"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "Food2Work partnered with Sairam Studio to launch Dignified Food Assistance & Voluntary Work Platform.",
+        "author": "Food2Work",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1796868800762",
       "clientName": "ClearFX Reconciler",
       "projectTitle": "Multi Currency FX Payout & Settlement Reconciler",
