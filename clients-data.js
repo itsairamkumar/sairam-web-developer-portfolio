@@ -10,6 +10,52 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1797265729078",
+      "clientName": "Cloud Kitchen POS",
+      "projectTitle": "Multi-Brand Cloud Kitchen POS & Order Management System",
+      "category": "FoodTech",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/Cloud-Kitchen-POS/",
+      "previewSrc": "https://itsairamkumar.github.io/Cloud-Kitchen-POS/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "Streamlined multi channel order billing, real-time kitchen ticket routing, and automated inventory tracking in one serverless web app.",
+      "description": "Multi-Brand Cloud Kitchen POS & Order Management System engineered for Cloud Kitchen POS. Streamlined multi channel order billing, real-time kitchen ticket routing, and automated inventory tracking in one serverless web app.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "Custom UI",
+        "Serverless POS",
+        "Real Time KOT"
+      ],
+      "demoAccess": {
+        "userId": "cashier",
+        "password": "000"
+      },
+      "metrics": [
+        {
+          "label": "Order Processing Speed",
+          "value": "Billing Accuracy"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "Cloud Kitchen POS partnered with Sairam Studio to launch Multi-Brand Cloud Kitchen POS & Order Management System.",
+        "author": "Cloud Kitchen POS",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1797211980515",
       "clientName": "Kafiraa",
       "projectTitle": "Cloud Cafe POS & Live UPI Billing Terminal",
