@@ -10,6 +10,48 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1797211980515",
+      "clientName": "Kafiraa",
+      "projectTitle": "Cloud Cafe POS & Live UPI Billing Terminal",
+      "category": "FoodTech",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/cloud-cafe-pos/",
+      "previewSrc": "https://itsairamkumar.github.io/cloud-cafe-pos/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "Zero subscription cloud cafe POS with instant barcode checkout, dynamic UPI QR payments, 80mm thermal receipts.",
+      "description": "Cloud Cafe POS & Live UPI Billing Terminal engineered for Kafiraa. Zero subscription cloud cafe POS with instant barcode checkout, dynamic UPI QR payments, 80mm thermal receipts.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "Custom POS UI",
+        "Live UPI QR",
+        "80mm Receipt Print"
+      ],
+      "metrics": [
+        {
+          "label": "Monthly SaaS Saved",
+          "value": "3x Faster"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "Kafiraa partnered with Sairam Studio to launch Cloud Cafe POS & Live UPI Billing Terminal.",
+        "author": "Kafiraa",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1797129518264",
       "clientName": "Food2Work",
       "projectTitle": "Dignified Food Assistance & Voluntary Work Platform",
