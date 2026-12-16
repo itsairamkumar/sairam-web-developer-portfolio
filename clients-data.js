@@ -13,7 +13,7 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
       "id": "client-1797399510925",
       "clientName": "IronPulse Fitness",
       "projectTitle": "IronPulse Gym ERP",
-      "category": "Healthcare",
+      "category": "Fitness & Wellness",
       "year": "2026",
       "liveUrl": "https://itsairamkumar.github.io/gym-management-software/",
       "previewSrc": "https://itsairamkumar.github.io/gym-management-software/",
