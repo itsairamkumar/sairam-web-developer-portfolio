@@ -10,6 +10,53 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1797399510925",
+      "clientName": "IronPulse Fitness",
+      "projectTitle": "IronPulse Gym ERP",
+      "category": "Healthcare",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/gym-management-software/",
+      "previewSrc": "https://itsairamkumar.github.io/gym-management-software/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "A responsive gym platform that brings memberships, QR attendance, billing, trainer programs, and fitness tracking into one workspace.",
+      "description": "IronPulse Gym ERP engineered for IronPulse Fitness. A responsive gym platform that brings memberships, QR attendance, billing, trainer programs, and fitness tracking into one workspace.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "Gym ERP",
+        "Custom UI",
+        "Responsive Dev",
+        "Google SEO"
+      ],
+      "demoAccess": {
+        "userId": "admin",
+        "password": "1234"
+      },
+      "metrics": [
+        {
+          "label": "Gym Operations",
+          "value": "All-in-one"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "IronPulse Fitness partnered with Sairam Studio to launch IronPulse Gym ERP.",
+        "author": "IronPulse Fitness",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1797265729078",
       "clientName": "Cloud Kitchen POS",
       "projectTitle": "Multi-Brand Cloud Kitchen POS & Order Management System",
