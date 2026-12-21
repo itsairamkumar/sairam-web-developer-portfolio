@@ -10,6 +10,52 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1797837724220",
+      "clientName": "CareBridge",
+      "projectTitle": "Family Health Hub & Senior Care",
+      "category": "Healthcare",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/carebridge-family-health-hub/",
+      "previewSrc": "https://itsairamkumar.github.io/carebridge-family-health-hub/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "Multi-family PWA uniting daily medicines, refills, vitals & private Drive reports with auto-provisioned Database per family.",
+      "description": "Family Health Hub & Senior Care engineered for CareBridge. Multi-family PWA uniting daily medicines, refills, vitals & private Drive reports with auto-provisioned Database per family.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "Apple Health Minimal UI",
+        "Multi-Family RBAC",
+        "Mobile Install"
+      ],
+      "demoAccess": {
+        "userId": "admin",
+        "password": "1234"
+      },
+      "metrics": [
+        {
+          "label": "Hosting Cost",
+          "value": "₹0/mo"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "CareBridge partnered with Sairam Studio to launch Family Health Hub & Senior Care.",
+        "author": "CareBridge",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1797399510925",
       "clientName": "IronPulse Fitness",
       "projectTitle": "IronPulse Gym ERP",
