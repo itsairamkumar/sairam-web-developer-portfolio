@@ -1119,7 +1119,6 @@
 
     const getAutoVibe = () => {
       const hour = new Date().getHours();
-      if (weatherState.isDay === 0) return 'night';
       if (hour >= 5 && hour < 11) return 'morning';
       if (hour >= 11 && hour < 16) return 'afternoon';
       if (hour >= 16 && hour < 19) return 'evening';
@@ -1170,8 +1169,7 @@
         if (weatherState.city) parts.push(weatherState.city);
         if (weatherState.temp !== null) parts.push(`${Math.round(weatherState.temp)}C`);
         if (weatherState.label) parts.push(weatherState.label);
-        parts.push(vibeName(active));
-        badge.textContent = parts.join(' - ');
+        badge.textContent = parts.length ? parts.join(' - ') : 'Odisha - Live';
       }
     };
 

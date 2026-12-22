@@ -278,13 +278,15 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   margin-bottom: 14px;
 }
 .eyebrow-tag {
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.06em;
-  padding: 2.5px 8px;
+  letter-spacing: 0.04em;
+  min-height: 24px;
+  padding: 3px 10px;
   border-radius: 999px;
   background: var(--ink);
   color: #FFFFFF;
+  white-space: nowrap;
 }
 .indigo-dot {
   width: 7px;
@@ -515,9 +517,10 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .filter-bar-row {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 6px;
   overflow-x: auto;
   flex-wrap: nowrap;
+  min-height: 36px;
   padding-bottom: 4px;
   scrollbar-width: thin;
 }
@@ -554,8 +557,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   justify-content: space-between;
   gap: 20px;
   min-width: 0;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-  animation: fadeSlide 0.28s ease-out both;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 .bento-card:hover {
   transform: translateY(-2px);
@@ -1246,7 +1248,7 @@ html[data-vibe="night"] .demo-creds-bar {
 }
 html[data-vibe="night"] .filter-pill {
   background: transparent;
-  color: #94A3B8;
+  color: #CBD5E1;
   border-color: transparent;
 }
 html[data-vibe="night"] .filter-pill:hover {
