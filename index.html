@@ -140,10 +140,14 @@
   </script>
 
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230F172A'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter,sans-serif' font-size='30' font-weight='bold' fill='%23FFFFFF'%3ES%3C/text%3E%3C/svg%3E" />
+  <script>
+    (function(){var h=new Date().getHours(),m=new Date().getMonth(),v=h>=5&&h<11?'morning':h>=11&&h<16?'afternoon':h>=16&&h<19?'evening':'night',s=(m>=10||m<=1)?'winter':(m>=2&&m<=5)?'summer':'monsoon',r=document.documentElement;r.dataset.vibe=v;r.dataset.season=s;r.dataset.weather=s==='winter'?'cool':(s==='summer'?'warm':'clear');})();
+  </script>
+  <link rel="stylesheet" href="./styles.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" id="googleFontsCss" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" media="print" />
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" /></noscript>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -203,7 +207,7 @@
         <div class="hero-eyebrow-pill">
           <span class="indigo-dot" aria-hidden="true"></span>
           <span>Live Studio - Odisha to Worldwide</span>
-          <span class="eyebrow-tag mono" id="vibeBadge">Syncing Live Weather...</span>
+          <button type="button" class="eyebrow-tag mono vibe-loc-btn" id="vibeBadge" title="Click to use your exact city weather">Bhubaneswar - Live</button>
         </div>
 
         <h1 id="heroHeading" class="hero-title-center">

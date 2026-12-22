@@ -421,7 +421,8 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 
 /* Showcase & Section Headers */
 .showcase-section { padding-top: 12px; padding-bottom: 16px; }
-.section-block { padding-top: 56px; }
+.section-block { padding-top: 56px; content-visibility: auto; contain-intrinsic-size: auto 480px; }
+.zc-section { margin-top: 52px; content-visibility: auto; contain-intrinsic-size: auto 340px; }
 .showcase-head, .section-head-row {
   display: flex;
   flex-wrap: wrap;
@@ -1067,21 +1068,30 @@ html[data-vibe="night"] .toast {
   .project-details-panel { width: 100%; border-left: none; border-top: 1px solid var(--border); overflow-y: visible; }
 }
 
+.vibe-loc-btn { border: none; cursor: pointer; }
+.vibe-loc-btn:hover { opacity: 0.9; }
+
 @media (max-width: 760px) {
   .nav-links, .avail-pill { display: none; }
   .mobile-menu-btn { display: flex; }
+  .hero-eyebrow-pill { flex-wrap: wrap; justify-content: center; border-radius: 14px; max-width: 100%; padding: 6px 10px; gap: 6px; }
+  .hero-title-center { font-size: clamp(24px, 6.8vw, 34px); }
+  .role-switcher { width: 100%; justify-content: center; }
+  .role-pill { padding: 6px 10px; font-size: 12px; }
   .bento-card, .bento-card.bento-wide, .bento-card.bento-narrow, .bento-card.bento-full { grid-column: span 12; }
   .kpi-strip { gap: 8px; }
   .form-row { grid-template-columns: 1fr; }
   .search-box, .search-box input { width: 100%; }
 }
 
+@media (max-width: 520px) {
+  .role-pill span { display: none; }
+}
+
 /* =====================================================================
    Automatic Time-of-Day & Live Weather Ambient Vibe Engine
+   (Zero non-composited repaint transitions for 100/100 Speed Index)
    ===================================================================== */
-html, body, .site-header, .bento-card, .kpi-box, .price-card, .testi-card, .faq-list, .site-footer, .role-switcher, .estimator-panel, .contact-panel {
-  transition: background-color 0.8s ease, color 0.5s ease, border-color 0.6s ease, box-shadow 0.6s ease;
-}
 
 /* Morning Vibe (05:00 - 10:59) */
 html[data-vibe="morning"] {
@@ -1401,7 +1411,7 @@ html[data-vibe="night"][data-weather="snow"] .price-card::before {
   background: linear-gradient(90deg, transparent 0%, rgba(125, 211, 252, 0.55) 22%, rgba(240, 249, 255, 0.92) 50%, rgba(125, 211, 252, 0.55) 78%, transparent 100%);
   box-shadow: 0 0 10px rgba(186, 230, 253, 0.45);
 }
-/* Subtle Drifting Snow Shimmer Inside Hero Background Only */
+/* Subtle Static Snow Specks Inside Hero Background (Zero Non-Composited Background-Position Animation) */
 html[data-weather="snow"] .hero-center::after {
   content: "";
   position: absolute;
@@ -1416,7 +1426,6 @@ html[data-weather="snow"] .hero-center::after {
     radial-gradient(1.8px 1.8px at 78% 42%, rgba(125, 211, 252, 0.5), transparent),
     radial-gradient(1.5px 1.5px at 88% 76%, rgba(148, 163, 184, 0.48), transparent);
   background-size: 320px 240px;
-  animation: heroSnowDrift 16s linear infinite;
 }
 html[data-vibe="night"][data-weather="snow"] .hero-center::after {
   opacity: 0.72;
@@ -1426,10 +1435,6 @@ html[data-vibe="night"][data-weather="snow"] .hero-center::after {
     radial-gradient(1.4px 1.4px at 56% 18%, rgba(255, 255, 255, 0.52), transparent),
     radial-gradient(1.8px 1.8px at 78% 42%, rgba(186, 230, 253, 0.65), transparent),
     radial-gradient(1.5px 1.5px at 88% 76%, rgba(255, 255, 255, 0.55), transparent);
-}
-@keyframes heroSnowDrift {
-  from { background-position: 0 0; }
-  to { background-position: 64px 240px; }
 }
 
 /* 2. COOL WINTER FROST MODE */

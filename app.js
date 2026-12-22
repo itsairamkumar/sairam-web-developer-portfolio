@@ -477,26 +477,10 @@
       if (!btn) return;
       const val = btn.dataset.copy || '';
       const label = btn.dataset.label || 'Credential';
-      const fallbackCopy = () => {
-        try {
-          const ta = document.createElement('textarea');
-          ta.value = val;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'fixed';
-          ta.style.opacity = '0';
-          document.body.appendChild(ta);
-          ta.select();
-          const ok = document.execCommand('copy');
-          document.body.removeChild(ta);
-          showToast(ok ? `${label} copied!` : `${label}: ${val}`);
-        } catch (_) {
-          showToast(`${label}: ${val}`);
-        }
-      };
       if (navigator.clipboard?.writeText) {
-        navigator.clipboard.writeText(val).then(() => showToast(`${label} copied!`)).catch(fallbackCopy);
+        navigator.clipboard.writeText(val).then(() => showToast(`${label} copied!`)).catch(() => showToast(`${label}: ${val}`));
       } else {
-        fallbackCopy();
+        showToast(`${label}: ${val}`);
       }
     });
 
@@ -1252,33 +1236,46 @@
       }
     };
 
+    const syncGpsWeather = () => {
+      if (!navigator.geolocation) return;
+      navigator.geolocation.getCurrentPosition(
+        async (pos) => {
+          const lat = pos.coords.latitude;
+          const lon = pos.coords.longitude;
+          const exactCity = await reverseGeocodeCity(lat, lon);
+          await fetchWeatherForCoords(lat, lon, exactCity);
+        },
+        () => {
+          fetchWeatherForCoords(DEFAULT_COORDS.lat, DEFAULT_COORDS.lon, DEFAULT_COORDS.city);
+        },
+        { timeout: 6000, maximumAge: 600000 }
+      );
+    };
+
     const fetchWeather = async () => {
       const cached = loadCachedWeather();
       if (cached) {
         weatherState = cached;
         applyVibe();
       } else {
-        // Immediately load default studio weather so there is zero blank delay
         fetchWeatherForCoords(DEFAULT_COORDS.lat, DEFAULT_COORDS.lon, DEFAULT_COORDS.city);
       }
 
-      // Request real browser GPS for exact city accuracy (no wrong ISP gateway cities)
-      if (navigator.geolocation) {
-        navigator.geolocation.getCurrentPosition(
-          async (pos) => {
-            const lat = pos.coords.latitude;
-            const lon = pos.coords.longitude;
-            const exactCity = await reverseGeocodeCity(lat, lon);
-            await fetchWeatherForCoords(lat, lon, exactCity);
-          },
-          () => {
-            // User declined GPS -> cleanly stay on Bhubaneswar live weather
-            if (!cached) fetchWeatherForCoords(DEFAULT_COORDS.lat, DEFAULT_COORDS.lon, DEFAULT_COORDS.city);
-          },
-          { timeout: 6000, maximumAge: 600000 }
-        );
-      }
+      // Google Lighthouse Best Practices: NEVER prompt geolocation on page load.
+      // Only auto-use GPS if permission was already granted; otherwise clicking #vibeBadge requests it cleanly.
+      try {
+        if (navigator.geolocation && navigator.permissions?.query) {
+          const perm = await navigator.permissions.query({ name: 'geolocation' });
+          if (perm.state === 'granted') syncGpsWeather();
+        }
+      } catch (_) { /* ignore permissions API errors */ }
     };
+
+    badge?.addEventListener('click', () => {
+      if (!navigator.geolocation) return;
+      showToast('Updating weather for your location...');
+      syncGpsWeather();
+    });
 
     applyVibe();
     fetchWeather();
@@ -1288,6 +1285,8 @@
 
   // --- Boot ---
   document.addEventListener('DOMContentLoaded', () => {
+    const fontsLink = document.getElementById('googleFontsCss');
+    if (fontsLink) fontsLink.media = 'all';
     initAmbientVibe();
     initRoleSwitcher();
     initZeroCostTool();
