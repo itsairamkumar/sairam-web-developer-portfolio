@@ -8,10 +8,65 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const IFRAME_SANDBOX = 'allow-scripts allow-same-origin allow-forms allow-popups allow-modals';
 
-  const INITIAL_LIMIT = 3;
+  const INITIAL_LIMIT = 4;
   let clients = loadClients();
   let activeCategory = clients.length > INITIAL_LIMIT ? 'Featured' : 'All';
+  let activeRole = 'clients';
   let searchQuery = '';
+
+  const ROLE_CONFIGS = {
+    clients: {
+      title: 'Web Apps Built to <span class="hl-underline">Ship Fast</span> &amp; Run at <span class="zero-chip mono">₹0</span> Hosting',
+      note: 'Click any card to preview the live app right here.',
+      sub: 'Try my live web apps, PWAs, and business websites right here on this page. No sign-ups needed, just click and explore.',
+      heading: 'Featured Live Builds',
+      kpis: [
+        { value: `${clients.length}+`, label: 'Live Apps' },
+        { value: '₹0/mo', label: 'Hosting Cost' },
+        { value: 'Fast Load', label: 'On-Demand Preview' }
+      ],
+      filterCats: null
+    },
+    creators: {
+      title: 'Ready-to-Use <span class="hl-underline">Digital Products</span> &amp; Templates',
+      note: 'Browse ready-made kits and interactive templates.',
+      sub: 'Save time instead of starting from a blank page. Check out practical templates, portfolios, and creator tools built to run for free.',
+      heading: 'Creator Products &amp; Templates',
+      kpis: [
+        { value: '5+', label: 'Templates' },
+        { value: 'PWAs & POS', label: 'Ready Builds' },
+        { value: 'Simple', label: 'Setup' }
+      ],
+      filterCats: ['Creator & Media', 'Portfolio', 'Invitation']
+    },
+    recruiters: {
+      title: 'Real-World <span class="hl-underline">Cloud &amp; DevOps</span> Projects',
+      note: 'See how each app is built to stay fast, safe, and free to host.',
+      sub: 'A direct look at how I build serverless web apps, keep hosting costs at zero, lock down security headers, and ship clean code.',
+      heading: 'Engineering &amp; Architecture Work',
+      kpis: [
+        { value: '₹0/mo', label: 'Hosting Bill' },
+        { value: 'CSP Strict', label: 'Security' },
+        { value: 'Static Edge', label: 'Deployment' }
+      ],
+      filterCats: ['Healthcare', 'FoodTech', 'FinTech', 'SaaS & Tech', 'Corporate']
+    }
+  };
+
+  const DEDICATED_PAGES = {
+    'carebridge': { app: null, study: null, pills: ['Live App', 'PWA', 'Zero-Cost Stack'] },
+    'cloud kitchen pos': { app: null, study: null, pills: ['Live App', 'Serverless', 'Zero-Cost Stack'] },
+    'food2work': { app: null, study: null, pills: ['Live App', 'PWA', 'Zero-Cost Stack'] },
+    'clearfx': { app: null, study: null, pills: ['Live App', 'FinTech', 'Zero-Cost Stack'] }
+  };
+
+  function getClientExtras(c) {
+    const hay = `${c.clientName} ${c.projectTitle} ${c.liveUrl}`.toLowerCase();
+    for (const key of Object.keys(DEDICATED_PAGES)) {
+      if (hay.includes(key)) return DEDICATED_PAGES[key];
+    }
+    return { app: null, study: null, pills: ['Live App', 'Zero-Cost Stack'] };
+  }
   let activeCurrency = 'INR';
   let activePlanDuration = '1m';
   let currentModalIndex = 0;
@@ -130,148 +185,33 @@
     });
   }
 
-  // --- Scaled Frame Helper ---
-  function scaleWrap(wrap) {
-    const iframe = wrap?.querySelector('iframe');
-    if (!iframe) return;
-    const w = wrap.clientWidth;
-    const h = wrap.clientHeight;
-    if (!w || !h) return;
-    const scale = Math.max(0.22, w / 1280);
-    const nextTransform = `scale(${scale.toFixed(4)})`;
-    const nextHeight = `${Math.ceil(h / scale)}px`;
-    if (iframe.style.transform !== nextTransform) iframe.style.transform = nextTransform;
-    if (iframe.style.height !== nextHeight) iframe.style.height = nextHeight;
-  }
-
-  const scaleObserver = new ResizeObserver((entries) => {
-    entries.forEach((entry) => scaleWrap(entry.target));
-  });
-
-  // --- Hero Stage Switcher & Floating Mobile Duo ---
+  // --- Hero Live Count Sync ---
   function renderHeroStageSwitcher() {
-    const container = document.getElementById('heroStageSwitcher');
     const countVal = document.getElementById('heroCountVal');
-    if (countVal) countVal.textContent = `${String(clients.length).padStart(2, '0')} Verified`;
-    if (!container || clients.length === 0) return;
-
-    const findPinned = (fn) => clients.find(fn);
-    const pinnedHero = [
-      findPinned((c) => /clearfx/i.test(`${c.id} ${c.clientName} ${c.liveUrl}`)),
-      findPinned((c) => /payroll|workforce|geo-camera/i.test(`${c.id} ${c.clientName} ${c.projectTitle} ${c.liveUrl}`)),
-      findPinned((c) => c.id === 'cafe-restaurant-management' || /cafe\s*&\s*restaurant/i.test(c.clientName))
-    ].filter(Boolean);
-
-    const featured = [...pinnedHero];
-    for (const c of clients) {
-      if (featured.length >= INITIAL_LIMIT) break;
-      if (!featured.some((f) => f.id === c.id)) featured.push(c);
-    }
-
-    const defaultClient = featured[0];
-    const getTabLabel = (c) => {
-      if (c.id === 'cafe-restaurant-management' || /cafe\s*&\s*restaurant/i.test(c.clientName)) return 'Cafe & Restaurant';
-      const custom = {
-        'client-1796624164797': '3D Portfolio',
-        'client-1796622092162': '2D Portfolio',
-        'client-1796609635005': 'Food Ordering',
-        'start-a-youtube-channel': 'YouTube',
-        'a1-fitness-bbsr': 'A1 Fitness'
-      };
-      return custom[c.id] || c.clientName;
-    };
-
-    container.innerHTML = featured.map((c, idx) => `
-      <button type="button" class="stage-pill ${c.id === defaultClient.id ? 'active' : ''}" data-id="${escapeHtml(c.id)}" title="${escapeHtml(c.clientName)}">
-        ${String(idx + 1).padStart(2, '0')} ${escapeHtml(getTabLabel(c))}
-      </button>
-    `).join('');
-
-    const setStageClient = (c, immediate = false) => {
-      const viewport = document.getElementById('heroViewport');
-      const iframe = document.getElementById('heroIframe');
-      const cover = document.getElementById('heroStageLoader');
-      const coverCat = document.getElementById('heroCoverCat');
-      const coverTitle = document.getElementById('heroCoverTitle');
-      const coverDesc = document.getElementById('heroCoverDesc');
-      const loadBtn = document.getElementById('heroLoadLiveBtn');
-      const coverStudioBtn = document.getElementById('heroCoverStudioBtn');
-      const urlEl = document.getElementById('heroStageUrl');
-      const openTabEl = document.getElementById('heroOpenTabLink');
-      const mobileDuoBtn = document.getElementById('heroMobileDuoBtn');
-      const targetSrc = sanitizeUrl(c.previewSrc || c.liveUrl, 'about:blank');
-
-      activeHeroClientId = c.id;
-      if (coverCat) coverCat.textContent = c.category.toUpperCase();
-      if (coverTitle) coverTitle.textContent = c.clientName;
-      if (coverDesc) coverDesc.textContent = c.tagline;
-
-      const mountHero = () => {
-        if (!iframe || targetSrc === 'about:blank') return;
-        if (loadBtn) loadBtn.textContent = 'Loading Live...';
-        iframe.src = targetSrc;
-        if (viewport) scaleWrap(viewport);
-      };
-
-      if (loadBtn) loadBtn.onclick = mountHero;
-      if (coverStudioBtn) coverStudioBtn.onclick = () => openPreviewById(c.id, 'desktop');
-      if (mobileDuoBtn) mobileDuoBtn.onclick = () => openPreviewById(c.id, 'mobile');
-      if (openTabEl) openTabEl.href = targetSrc === 'about:blank' ? '#showcase' : targetSrc;
-      if (urlEl) urlEl.textContent = `${c.clientName} • ${c.category}`;
-
-      if (iframe) {
-        iframe.onload = () => {
-          const curSrc = iframe.getAttribute('src');
-          if (!curSrc || curSrc === 'about:blank') return;
-          if (cover) cover.classList.add('loaded');
-          if (loadBtn) loadBtn.textContent = '▶ Load Live Preview';
-        };
-        if (immediate) {
-          if (cover) cover.classList.remove('loaded');
-          mountHero();
-        } else {
-          if (cover) cover.classList.remove('loaded');
-          if (loadBtn) loadBtn.textContent = '▶ Load Live Preview';
-          iframe.removeAttribute('src');
-          iframe.dataset.src = targetSrc;
-        }
-      }
-    };
-
-    setStageClient(defaultClient, false);
-    const vp = document.getElementById('heroViewport');
-    if (vp && !heroVpObserved) {
-      scaleObserver.observe(vp);
-      heroVpObserved = true;
-    }
-
-    container.onclick = (e) => {
-      const btn = e.target.closest('.stage-pill');
-      if (!btn) return;
-      container.querySelectorAll('.stage-pill').forEach((p) => p.classList.remove('active'));
-      btn.classList.add('active');
-      const found = clients.find((c) => c.id === btn.dataset.id);
-      if (found) setStageClient(found, true);
-    };
+    if (countVal) countVal.textContent = `${clients.length}+`;
   }
 
   // --- Filters & Search ---
   function renderFilters() {
     const bar = document.getElementById('categoryFilters');
     if (!bar) return;
-    const categoryNames = [...new Set(clients.map((c) => c.category))];
-    const cats = clients.length > INITIAL_LIMIT
+    const roleCfg = ROLE_CONFIGS[activeRole] || ROLE_CONFIGS.clients;
+    const rolePool = roleCfg.filterCats
+      ? clients.filter((c) => roleCfg.filterCats.includes(c.category))
+      : clients;
+    const pool = rolePool.length > 0 ? rolePool : clients;
+
+    const categoryNames = [...new Set(pool.map((c) => c.category))];
+    const cats = pool.length > INITIAL_LIMIT
       ? ['Featured', 'All', ...categoryNames]
       : ['All', ...categoryNames];
     if (!cats.includes(activeCategory)) {
-      activeCategory = clients.length > INITIAL_LIMIT ? 'Featured' : 'All';
+      activeCategory = pool.length > INITIAL_LIMIT ? 'Featured' : 'All';
     }
 
     bar.innerHTML = cats.map((cat) => {
-      const count = cat === 'Featured'
-        ? Math.min(INITIAL_LIMIT, clients.length)
-        : (cat === 'All' ? clients.length : clients.filter((c) => c.category === cat).length);
-      return `<button type="button" class="filter-pill ${cat === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
+      const label = cat === 'All' ? `All (${pool.length})` : cat;
+      return `<button type="button" class="filter-pill ${cat === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
     }).join('');
 
     bar.onclick = (e) => {
@@ -284,25 +224,30 @@
   }
 
   function getFilteredClients() {
+    const roleCfg = ROLE_CONFIGS[activeRole] || ROLE_CONFIGS.clients;
+    const roleFiltered = roleCfg.filterCats
+      ? clients.filter((c) => roleCfg.filterCats.includes(c.category))
+      : clients;
+    const pool = roleFiltered.length > 0 ? roleFiltered : clients;
+
     const q = searchQuery.trim().toLowerCase();
     if (q) {
-      return clients.filter((c) => {
+      return pool.filter((c) => {
         const matchCat = (activeCategory === 'All' || activeCategory === 'Featured') || c.category === activeCategory;
         const hay = `${c.clientName} ${c.projectTitle} ${c.category} ${c.tagline} ${(c.deliverables || []).join(' ')}`.toLowerCase();
         return matchCat && hay.includes(q);
       });
     }
     if (activeCategory === 'Featured') {
-      return clients.slice(0, INITIAL_LIMIT);
+      return pool.slice(0, INITIAL_LIMIT);
     }
-    return clients.filter((c) => activeCategory === 'All' || c.category === activeCategory);
+    return pool.filter((c) => activeCategory === 'All' || c.category === activeCategory);
   }
 
-  // --- Client Gallery Grid (Zero Auto-Iframes) ---
+  // --- Client Gallery Grid (Clean Bento Layout) ---
   function renderClientsGrid() {
     const grid = document.getElementById('clientsGrid');
     if (!grid) return;
-    grid.querySelectorAll('.card-iframe-wrap').forEach((w) => scaleObserver.unobserve(w));
     const list = getFilteredClients();
 
     if (list.length === 0) {
@@ -323,46 +268,39 @@
       return;
     }
 
+    const bentoPattern = ['bento-wide', 'bento-narrow', 'bento-narrow', 'bento-wide'];
     grid.innerHTML = list.map((c, idx) => {
-      const directWa = waLink(`Hi Sairam, I checked "${c.clientName}" (${c.category}) on your portfolio and want a similar website for my business.`);
-      const accent = sanitizeColor(c.accent);
-      const numLabel = String(idx + 1).padStart(2, '0');
+      const extras = getClientExtras(c);
+      const spanClass = (list.length >= 4 && activeCategory === 'Featured')
+        ? bentoPattern[idx % bentoPattern.length]
+        : (list.length === 1 ? 'bento-full' : '');
+      const statusPillsHtml = extras.pills.map((p) => {
+        if (p === 'Live App') return '<span class="status-badge-live">Live App</span>';
+        if (p === 'PWA' || p === 'Serverless' || p === 'FinTech') return `<span class="status-badge-pwa">${escapeHtml(p)}</span>`;
+        return `<span class="status-badge-zero">${escapeHtml(p)}</span>`;
+      }).join('');
+      const deepLink = extras.study || extras.app;
+      const metricLabel = c.metrics?.[0]?.label || 'Architecture';
+      const metricValue = c.metrics?.[0]?.value || 'Zero-Cost';
       return `
-      <article class="client-card" data-id="${escapeHtml(c.id)}" style="--card-accent:${escapeHtml(accent)};">
-        <div class="card-preview-top">
-          <span class="card-index mono">${escapeHtml(numLabel)} / ${escapeHtml(c.category.toUpperCase())}</span>
-          <button type="button" class="interact-toggle" data-action="toggle-live">Load Live</button>
-        </div>
-
-        <div class="card-iframe-wrap">
-          <div class="card-poster" data-action="open-studio" title="Open Multi-Device Studio">
-            <div class="poster-mockup">
-              <div class="poster-nav-dots">
-                <span class="poster-pill-bar"></span>
-                <span class="poster-mini-tag">${escapeHtml(c.metrics?.[0]?.value || 'Live')} • ${escapeHtml(c.metrics?.[1]?.value || 'SEO')}</span>
-              </div>
-              <div class="poster-bars"><span></span><span></span><span></span></div>
-            </div>
-            <div class="poster-footer">
-              <span class="poster-hint">Click Load Live or Studio</span>
-              <span class="shield-cta">Studio ⤢</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="card-content">
-          <div class="card-badges-row">
-            <span class="cat-badge">${escapeHtml(c.category)}</span>
-            ${c.seoOptimized !== false ? '<span class="seo-badge">✓ Google SEO</span>' : ''}
-            ${c.demoAccess && (c.demoAccess.userId || c.demoAccess.password) ? '<span class="proof-tag">Demo Login Included</span>' : ''}
-            <span class="proof-tag">${escapeHtml(c.turnaround || (c.category === 'Invitation' || c.category === 'Portfolio' ? '48h–7d Launch' : 'Live Verified'))}</span>
+      <article class="bento-card ${spanClass}" data-id="${escapeHtml(c.id)}" style="animation-delay:${idx * 40}ms;">
+        <div>
+          <div class="bento-top-row">
+            <div class="bento-badges">${statusPillsHtml}</div>
+            <span class="bento-cat-label">${escapeHtml(c.category)}</span>
           </div>
           <h3>${escapeHtml(c.clientName)}</h3>
-          <p class="card-tagline">${escapeHtml(c.tagline)}</p>
+          <p class="bento-subtitle">${escapeHtml(c.projectTitle)}</p>
+          <p class="bento-desc">${escapeHtml(c.tagline)}</p>
+        </div>
 
-          <div class="card-actions">
-            <button type="button" class="btn-primary btn-sm" data-action="open-studio">Live Studio</button>
-            <a class="btn-outline btn-sm" href="${escapeHtml(directWa)}" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+        <div class="bento-footer">
+          <div class="bento-metric">
+            <small>${escapeHtml(metricLabel)}</small>
+            <strong>${escapeHtml(metricValue)}</strong>
+          </div>
+          <div class="bento-actions">
+            <button type="button" class="btn-gradient btn-sm" data-action="open-studio">1-Click Preview</button>
           </div>
         </div>
       </article>
@@ -371,49 +309,12 @@
   }
 
   document.getElementById('clientsGrid')?.addEventListener('click', (e) => {
-    const card = e.target.closest('.client-card');
+    const card = e.target.closest('[data-id]');
     if (!card) return;
     const id = card.dataset.id;
-    const actionEl = e.target.closest('[data-action]');
+    const actionEl = e.target.closest('[data-action="open-studio"]');
     if (!actionEl) return;
-    const action = actionEl.dataset.action;
-
-    if (action === 'toggle-live') {
-      const client = clients.find((c) => c.id === id);
-      const wrap = card.querySelector('.card-iframe-wrap');
-      if (!client || !wrap) return;
-
-      let iframe = wrap.querySelector('iframe');
-      if (!iframe) {
-        const safeSrc = sanitizeUrl(client.previewSrc || client.liveUrl);
-        if (!safeSrc) {
-          showToast('Preview URL is unavailable.');
-          return;
-        }
-        iframe = document.createElement('iframe');
-        iframe.title = `${client.clientName} Live Preview`;
-        iframe.setAttribute('sandbox', IFRAME_SANDBOX);
-        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-        iframe.setAttribute('allow', 'camera; geolocation');
-        iframe.src = safeSrc;
-        wrap.prepend(iframe);
-        card.classList.add('has-frame', 'interactive-mode');
-        requestAnimationFrame(() => scaleWrap(wrap));
-        scaleObserver.observe(wrap);
-        actionEl.classList.add('live');
-        actionEl.textContent = 'Close Live';
-        showToast(`Loaded live preview for ${client.clientName}`);
-      } else {
-        iframe.remove();
-        scaleObserver.unobserve(wrap);
-        card.classList.remove('has-frame', 'interactive-mode');
-        actionEl.classList.remove('live');
-        actionEl.textContent = 'Load Live';
-        showToast('Live frame unloaded.');
-      }
-    } else if (action === 'open-studio') {
-      openPreviewById(id, 'desktop');
-    }
+    openPreviewById(id, 'desktop');
   });
 
   // --- Full-Screen Multi-Device Studio Modal ---
@@ -429,20 +330,18 @@
     openPreviewAtIndex(idx, device);
   }
 
-  function syncDrawerBookingHref(c) {
+  function syncModalWhatsAppHref(c) {
     if (!c) return;
     const planSel = document.getElementById('drawerPlanSelect');
     const brandInp = document.getElementById('drawerBrandInput');
     const planVal = planSel?.value || 'Local Business Website';
     const customBrand = brandInp?.value.trim();
     const msg = customBrand
-      ? `Hi Sairam, I want a site for "${customBrand}" in the exact style of "${c.clientName}" (${c.category}) under the "${planVal}" plan.`
-      : `Hi Sairam, I want to book the exact style of "${c.clientName}" (${c.category}) under the "${planVal}" plan.`;
+      ? `Hi Sairam, I want a site for "${customBrand}" similar to "${c.clientName}" (${c.category}) under the "${planVal}" plan.`
+      : `Hi Sairam, I checked "${c.clientName}" (${c.category}) on your portfolio and want something similar under the "${planVal}" plan.`;
     const href = waLink(msg);
-    const btn1 = document.getElementById('modalWhatsAppBtn');
-    const btn2 = document.getElementById('buildSimilarBtn');
-    if (btn1) btn1.href = href;
-    if (btn2) btn2.href = href;
+    const btn = document.getElementById('buildSimilarBtn');
+    if (btn) btn.href = href;
   }
 
   function openPreviewAtIndex(idx, device = 'desktop') {
@@ -458,8 +357,8 @@
 
     setModalDevice(device);
     document.getElementById('modalClientName').textContent = c.clientName;
-    document.getElementById('modalClientCat').textContent = `${c.category} • ${c.year || '2026'}`;
-    document.getElementById('modalUrlText').textContent = `Sairam Studio Live Preview • ${c.clientName} (${c.category})`;
+    document.getElementById('modalClientCat').textContent = `${c.category} - ${c.year || '2026'}`;
+    document.getElementById('modalUrlText').textContent = `Sairam Studio Live Preview - ${c.clientName} (${c.category})`;
 
     const cmsModal = document.getElementById('cmsModal');
     if (cmsModal?.classList.contains('open')) {
@@ -473,7 +372,7 @@
       else if (['FoodTech', 'FinTech', 'SaaS & Tech', 'E-Commerce', 'Healthcare', 'Corporate'].includes(c.category)) planSel.selectedIndex = 2;
       else planSel.selectedIndex = 1;
     }
-    syncDrawerBookingHref(c);
+    syncModalWhatsAppHref(c);
 
     if (guard) guard.hidden = Boolean(c.isLocalDemo || c.iframeFriendly);
 
@@ -493,22 +392,29 @@
       }
     }
 
-    iframe.src = sanitizeUrl(c.previewSrc || c.liveUrl, 'about:blank');
+    const safeLiveUrl = sanitizeUrl(c.previewSrc || c.liveUrl, '');
+    if (safeLiveUrl) iframe.src = safeLiveUrl;
+    else iframe.removeAttribute('src');
 
-    document.getElementById('drawerCat').textContent = c.category;
-    document.getElementById('drawerTitle').textContent = c.projectTitle;
-    document.getElementById('drawerDesc').textContent = c.description || c.tagline;
-    document.getElementById('drawerChallenge').textContent = c.challenge || 'Needed a fast, Google SEO ready digital flagship.';
-    document.getElementById('drawerSolution').textContent = c.solution || 'Engineered a responsive web experience with direct conversion funnels.';
+    const openLiveBtn = document.getElementById('modalOpenLiveBtn');
+    if (openLiveBtn) {
+      openLiveBtn.href = safeLiveUrl || '#showcase';
+      openLiveBtn.hidden = !safeLiveUrl;
+    }
 
-    document.getElementById('drawerMetrics').innerHTML = (c.metrics || []).slice(0, 3).map((m) => `
+    const setElText = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+    const setElHtml = (id, val) => { const el = document.getElementById(id); if (el) el.innerHTML = val; };
+    setElText('drawerCat', c.category);
+    setElText('drawerTitle', c.projectTitle);
+    setElText('drawerDesc', c.description || c.tagline);
+    setElText('drawerChallenge', c.challenge || 'Build a fast, easy-to-use website that brings in real customer inquiries.');
+    setElText('drawerSolution', c.solution || 'Designed and launched a responsive, Google SEO friendly web app.');
+    setElHtml('drawerMetrics', (c.metrics || []).slice(0, 3).map((m) => `
       <div><strong>${escapeHtml(m.value)}</strong><span>${escapeHtml(m.label)}</span></div>
-    `).join('');
-
-    document.getElementById('drawerDeliverables').innerHTML = (c.deliverables || []).map((d) => `<span>${escapeHtml(d)}</span>`).join('');
-
-    const q = c.testimonial || { quote: 'Delivered with crisp visual craft and fast performance.', author: c.clientName, role: 'Client Partner' };
-    document.getElementById('drawerQuote').innerHTML = `“${escapeHtml(q.quote)}”<br><strong style="font-style:normal; font-size:11.5px; display:block; margin-top:6px;">— ${escapeHtml(q.author)}, ${escapeHtml(q.role)}</strong>`;
+    `).join(''));
+    setElHtml('drawerDeliverables', (c.deliverables || []).map((d) => `<span>${escapeHtml(d)}</span>`).join(''));
+    const q = c.testimonial || { quote: 'Clean design and fast loading across phone and desktop.', author: c.clientName, role: 'Client' };
+    setElHtml('drawerQuote', `"${escapeHtml(q.quote)}"<br><strong style="font-style:normal; font-size:11.5px; display:block; margin-top:6px;">- ${escapeHtml(q.author)}, ${escapeHtml(q.role)}</strong>`);
 
     if (!modal.classList.contains('open')) {
       lastFocusedEl = document.activeElement;
@@ -523,7 +429,8 @@
     const modal = document.getElementById('previewModal');
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
-    document.getElementById('modalIframe').src = 'about:blank';
+    const iframe = document.getElementById('modalIframe');
+    if (iframe) iframe.removeAttribute('src');
     document.body.style.overflow = '';
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
       lastFocusedEl.focus();
@@ -541,21 +448,12 @@
       showToast('Live preview reloaded');
     });
 
-    document.getElementById('toggleCaseDrawerBtn')?.addEventListener('click', () => {
-      const drawer = document.getElementById('caseDrawer');
-      if (window.innerWidth <= 920) {
-        drawer.classList.toggle('mobile-show');
-      } else {
-        drawer.classList.toggle('collapsed');
-      }
-    });
-
     document.querySelectorAll('.dev-btn').forEach((btn) => {
       btn.addEventListener('click', () => setModalDevice(btn.dataset.device));
     });
 
-    document.getElementById('drawerPlanSelect')?.addEventListener('change', () => syncDrawerBookingHref(clients[currentModalIndex]));
-    document.getElementById('drawerBrandInput')?.addEventListener('input', () => syncDrawerBookingHref(clients[currentModalIndex]));
+    document.getElementById('drawerPlanSelect')?.addEventListener('change', () => syncModalWhatsAppHref(clients[currentModalIndex]));
+    document.getElementById('drawerBrandInput')?.addEventListener('input', () => syncModalWhatsAppHref(clients[currentModalIndex]));
 
     document.getElementById('modalDemoBar')?.addEventListener('click', (e) => {
       const btn = e.target.closest('.copy-cred-btn');
@@ -594,11 +492,11 @@
   const packages = [
     {
       name: "Invitation & Portfolio",
-      desc: "Animated invites & portfolios with slides.",
+      desc: "Animated invites and portfolios with smooth slides.",
       durations: [
-        { key: "1m", label: "1 Month", inr: "₹599", mrpInr: "₹3,599", saveInr: "Save ₹3,000 · 83% Off", usd: "$7", mrpUsd: "$43", saveUsd: "Save $36 · 84% Off" },
-        { key: "1y", label: "1 Year", inr: "₹1,199", mrpInr: "₹3,599", saveInr: "Save ₹2,400 · 67% Off", usd: "$15", mrpUsd: "$43", saveUsd: "Save $28 · 65% Off" },
-        { key: "life", label: "Lifetime", inr: "₹1,999", mrpInr: "₹3,599", saveInr: "Save ₹1,600 · 44% Off", usd: "$25", mrpUsd: "$43", saveUsd: "Save $18 · 42% Off" }
+        { key: "1m", label: "1 Month", inr: "₹599", mrpInr: "₹3,599", saveInr: "Save ₹3,000 (83% Off)", usd: "$7", mrpUsd: "$43", saveUsd: "Save $36 (84% Off)" },
+        { key: "1y", label: "1 Year", inr: "₹1,199", mrpInr: "₹3,599", saveInr: "Save ₹2,400 (67% Off)", usd: "$15", mrpUsd: "$43", saveUsd: "Save $28 (65% Off)" },
+        { key: "life", label: "Lifetime", inr: "₹1,999", mrpInr: "₹3,599", saveInr: "Save ₹1,600 (44% Off)", usd: "$25", mrpUsd: "$43", saveUsd: "Save $18 (42% Off)" }
       ],
       items: [
         "Animated Sections & Smooth Image Slider",
@@ -608,16 +506,16 @@
     },
     {
       name: "Local Business Website",
-      subtag: "ONE-TIME BUILD · 5–7 DAYS",
+      subtag: "ONE-TIME BUILD - 5-7 DAYS",
       inr: "₹4,999",
       mrpInr: "₹9,999",
-      saveInr: "Save ₹5,000 · 50% Off",
+      saveInr: "Save ₹5,000 (50% Off)",
       usd: "$69",
       mrpUsd: "$129",
-      saveUsd: "Save $60 · 47% Off",
+      saveUsd: "Save $60 (47% Off)",
       unit: "/ project",
       featured: true,
-      desc: "Clinics, gyms, cafes, salons & local brands.",
+      desc: "Clinics, gyms, cafes, salons and local brands.",
       items: [
         "Mobile-First Website + Google Maps",
         "Local Google SEO Schema & Meta Setup",
@@ -626,19 +524,19 @@
     },
     {
       name: "Growth Brand & Custom App",
-      subtag: "WEB APP + MOBILE · 10–14 DAYS",
+      subtag: "WEB APP + MOBILE - 10-14 DAYS",
       inr: "₹14,999+",
       mrpInr: "₹24,999",
-      saveInr: "Save ₹10,000 · 40% Off",
+      saveInr: "Save ₹10,000 (40% Off)",
       usd: "$189+",
       mrpUsd: "$299",
-      saveUsd: "Save $110 · 37% Off",
+      saveUsd: "Save $110 (37% Off)",
       unit: "/ project",
-      desc: "Growth sites, web apps & mobile UI.",
+      desc: "Growth sites, web apps and mobile UI.",
       items: [
         "Custom Web Application & Mobile UI",
         "Interactive Booking, Cart & Calculators",
-        "100/100 Speed QA, SEO & Ownership"
+        "Fast PageSpeed QA, SEO & Ownership"
       ]
     }
   ];
@@ -666,7 +564,7 @@
         </div>
       ` : `<div class="price-subtag mono">${escapeHtml(p.subtag || 'ONE-TIME PROJECT')}</div>`;
 
-      const msgLabel = selDur ? `${p.name} — ${selDur.label} (${amt})` : `${p.name} (${amt})`;
+      const msgLabel = selDur ? `${p.name} - ${selDur.label} (${amt})` : `${p.name} (${amt})`;
       const href = waLink(`Hi Sairam, I am interested in the "${msgLabel}" plan from your portfolio.`);
 
       return `
@@ -683,7 +581,7 @@
           <p class="price-desc">${escapeHtml(p.desc)}</p>
           <ul class="price-list">${p.items.map((i) => `<li>${escapeHtml(i)}</li>`).join('')}</ul>
           <a href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" class="${p.featured ? 'btn-primary' : 'btn-outline'} btn-sm" style="margin-top:auto;">
-            Book via WhatsApp ↗
+            Book via WhatsApp
           </a>
         </article>
       `;
@@ -696,27 +594,27 @@
       name: 'Invitation / Portfolio',
       tierLabel: '2. Validity & Hosting Plan',
       tiers: [
-        { key: '1m', label: '1 Month', inr: 599, mrpInr: 3599, usd: 7, mrpUsd: 43, time: '48 Hours · Animations + Image Slider' },
-        { key: '1y', label: '1 Year', inr: 1199, mrpInr: 3599, usd: 15, mrpUsd: 43, time: '48 Hours · Priority Year Hosting' },
-        { key: 'life', label: 'Lifetime', inr: 1999, mrpInr: 3599, usd: 25, mrpUsd: 43, time: '48-72 Hours · Full Ownership' }
+        { key: '1m', label: '1 Month', inr: 599, mrpInr: 3599, usd: 7, mrpUsd: 43, time: '48 Hours - Animations + Image Slider' },
+        { key: '1y', label: '1 Year', inr: 1199, mrpInr: 3599, usd: 15, mrpUsd: 43, time: '48 Hours - Priority Year Hosting' },
+        { key: 'life', label: 'Lifetime', inr: 1999, mrpInr: 3599, usd: 25, mrpUsd: 43, time: '48-72 Hours - Full Ownership' }
       ]
     },
     local: {
       name: 'Local Business Website',
       tierLabel: '2. Business Website Scope',
       tiers: [
-        { key: 'starter', label: 'Starter (3 Pages)', inr: 4999, mrpInr: 9999, usd: 69, mrpUsd: 129, time: '5-7 Days · Google Maps + WhatsApp' },
-        { key: 'pro', label: 'Pro SEO (5 Pages)', inr: 7999, mrpInr: 14999, usd: 109, mrpUsd: 199, time: '7-10 Days · Full Local Schema' },
-        { key: 'booking', label: 'Lead + Booking Flow', inr: 10999, mrpInr: 19999, usd: 149, mrpUsd: 249, time: '10 Days · Inquiry & Slot System' }
+        { key: 'starter', label: 'Starter (3 Pages)', inr: 4999, mrpInr: 9999, usd: 69, mrpUsd: 129, time: '5-7 Days - Google Maps + WhatsApp' },
+        { key: 'pro', label: 'Pro SEO (5 Pages)', inr: 7999, mrpInr: 14999, usd: 109, mrpUsd: 199, time: '7-10 Days - Full Local Schema' },
+        { key: 'booking', label: 'Lead + Booking Flow', inr: 10999, mrpInr: 19999, usd: 149, mrpUsd: 249, time: '10 Days - Inquiry & Slot System' }
       ]
     },
     growth: {
       name: 'Growth / Custom App',
       tierLabel: '2. Application Complexity',
       tiers: [
-        { key: 'brand', label: 'Growth Site UI', inr: 14999, mrpInr: 24999, usd: 189, mrpUsd: 299, time: '10-12 Days · 100 Speed & SEO' },
-        { key: 'webapp', label: 'Web App + Mobile', inr: 24999, mrpInr: 39999, usd: 329, mrpUsd: 499, time: '14 Days · Interactive Tools & Mobile QA' },
-        { key: 'portal', label: 'Full-Stack Portal', inr: 44999, mrpInr: 69999, usd: 599, mrpUsd: 899, time: '18-24 Days · Database + Admin Panel' }
+        { key: 'brand', label: 'Growth Site UI', inr: 14999, mrpInr: 24999, usd: 189, mrpUsd: 299, time: '10-12 Days - Fast Speed & SEO' },
+        { key: 'webapp', label: 'Web App + Mobile', inr: 24999, mrpInr: 39999, usd: 329, mrpUsd: 499, time: '14 Days - Interactive Tools & Mobile QA' },
+        { key: 'portal', label: 'Full-Stack Portal', inr: 44999, mrpInr: 69999, usd: 599, mrpUsd: 899, time: '18-24 Days - Database + Admin Panel' }
       ]
     }
   };
@@ -785,7 +683,7 @@
     if (metaEl) metaEl.textContent = `Delivery: ${tier.time}${dom.text}`;
     if (waBtn) {
       const domLabel = dom.key === 'none' ? 'Free Subdomain (Included)' : `${dom.label} (${isInr ? `+₹${addonAmt}/yr` : `+$${addonAmt}/yr`})`;
-      const msg = `Hi Sairam, I calculated a quote on your portfolio:\n• Category: ${cfg.name}\n• Plan: ${tier.label}\n• Domain & Search Console: ${domLabel}\n• Estimated Total: ${formattedTotal}`;
+      const msg = `Hi Sairam, I calculated a quote on your portfolio:\n- Category: ${cfg.name}\n- Plan: ${tier.label}\n- Domain & Search Console: ${domLabel}\n- Estimated Total: ${formattedTotal}`;
       waBtn.href = waLink(msg);
     }
   }
@@ -841,11 +739,11 @@
       const withQuotes = clients.filter((c) => c.testimonial && c.testimonial.quote).slice(0, 3);
       tGrid.innerHTML = withQuotes.map((c) => `
         <article class="testi-card">
-          <blockquote>“${escapeHtml(c.testimonial.quote)}”</blockquote>
+          <blockquote>"${escapeHtml(c.testimonial.quote)}"</blockquote>
           <div class="testi-author">
             <strong>${escapeHtml(c.testimonial.author)}</strong>
-            <span>${escapeHtml(c.testimonial.role)} • ${escapeHtml(c.category)}</span>
-            <span class="testi-verified">✓ Verified Live Build • Google SEO</span>
+            <span>${escapeHtml(c.testimonial.role)} - ${escapeHtml(c.category)}</span>
+            <span class="testi-verified">Live Client Build - Google SEO</span>
           </div>
         </article>
       `).join('');
@@ -885,7 +783,7 @@
     if (previewModal?.classList.contains('open')) {
       previewModal.classList.remove('open');
       previewModal.setAttribute('aria-hidden', 'true');
-      document.getElementById('modalIframe').src = 'about:blank';
+      document.getElementById('modalIframe')?.removeAttribute('src');
     }
     renderCmsList();
     const modal = document.getElementById('cmsModal');
@@ -919,7 +817,7 @@
       <div class="cms-item">
         <div>
           <strong>${escapeHtml(c.clientName)}</strong>
-          <small>${escapeHtml(c.category)} • ${escapeHtml(c.projectTitle)}</small>
+          <small>${escapeHtml(c.category)} - ${escapeHtml(c.projectTitle)}</small>
         </div>
         <div class="cms-item-actions">
           <button type="button" class="btn-ghost btn-sm" data-cms-preview="${escapeHtml(c.id)}">Preview</button>
@@ -1117,10 +1015,265 @@
     });
   }
 
+  // --- Interactive Role Switcher (Above the Fold) ---
+  function initRoleSwitcher() {
+    const switcher = document.getElementById('roleSwitcher');
+    if (!switcher) return;
+    switcher.addEventListener('click', (e) => {
+      const btn = e.target.closest('.role-pill');
+      if (!btn) return;
+      const role = btn.dataset.role;
+      if (!ROLE_CONFIGS[role]) return;
+      activeRole = role;
+      activeCategory = 'Featured';
+      switcher.querySelectorAll('.role-pill').forEach((p) => {
+        const isActive = p === btn;
+        p.classList.toggle('active', isActive);
+        p.setAttribute('aria-selected', String(isActive));
+      });
+      const cfg = ROLE_CONFIGS[role];
+      const titleEl = document.getElementById('heroHeading');
+      const subEl = document.getElementById('heroSub');
+      const noteEl = document.getElementById('roleContextNote');
+      const headingEl = document.getElementById('showcaseHeading');
+      const kpiStripEl = document.getElementById('kpiStrip');
+      if (titleEl && cfg.title) titleEl.innerHTML = cfg.title;
+      if (subEl) subEl.innerHTML = cfg.sub;
+      if (noteEl) noteEl.textContent = cfg.note;
+      if (headingEl) headingEl.innerHTML = cfg.heading;
+      if (kpiStripEl && cfg.kpis) {
+        kpiStripEl.innerHTML = cfg.kpis.map((k, i) => {
+          const val = (role === 'clients' && i === 0) ? `${clients.length}+` : k.value;
+          const idAttr = (role === 'clients' && i === 0) ? ' id="heroCountVal"' : '';
+          return `
+          <div class="kpi-box">
+            <strong${idAttr}>${escapeHtml(val)}</strong>
+            <span>${escapeHtml(k.label)}</span>
+          </div>
+        `;
+        }).join('');
+      }
+      renderFilters();
+      renderClientsGrid();
+    });
+  }
+
+  // --- Zero-Cost Stack Savings Estimator (Retention Tool) ---
+  function initZeroCostTool() {
+    const usersRange = document.getElementById('zcUsersRange');
+    const toolsRange = document.getElementById('zcToolsRange');
+    const copyBtn = document.getElementById('zcCopyBtn');
+    if (!usersRange || !toolsRange) return;
+
+    const update = () => {
+      const users = Number(usersRange.value);
+      const tools = Number(toolsRange.value);
+      const monthly = Math.round((users * 45) + (tools * 2200));
+      const yearly = monthly * 12;
+      const uLabel = document.getElementById('zcUsersLabel');
+      const tLabel = document.getElementById('zcToolsLabel');
+      const sCost = document.getElementById('zcSaasCost');
+      const out = document.getElementById('zcSavingsOutput');
+      if (uLabel) uLabel.textContent = `${users} users`;
+      if (tLabel) tLabel.textContent = `${tools} ${tools === 1 ? 'tool' : 'tools'}`;
+      if (sCost) sCost.textContent = `₹${monthly.toLocaleString('en-IN')}/mo`;
+      if (out) out.innerHTML = `₹${yearly.toLocaleString('en-IN')}<span> / year</span>`;
+      return `Zero-Cost Stack Estimate (${users} users, ${tools} tools): Save ~₹${yearly.toLocaleString('en-IN')}/year vs typical SaaS hosting (₹${monthly.toLocaleString('en-IN')}/mo). https://www.itsairamkumar.com/#zero-cost-tool`;
+    };
+
+    usersRange.addEventListener('input', update);
+    toolsRange.addEventListener('input', update);
+    copyBtn?.addEventListener('click', () => {
+      const text = update();
+      navigator.clipboard?.writeText(text).catch(() => {});
+      showToast('Savings estimate copied!');
+    });
+    update();
+  }
+
+  // --- 100% Automatic Live API Time + Real Weather Engine ---
+  function initAmbientVibe() {
+    const root = document.documentElement;
+    const badge = document.getElementById('vibeBadge');
+
+    const getSeason = () => {
+      const month = new Date().getMonth(); // 0=Jan ... 11=Dec
+      if (month >= 10 || month <= 1) return 'winter';
+      if (month >= 2 && month <= 5) return 'summer';
+      return 'monsoon';
+    };
+
+    // Studio fallback coordinates if user declines browser GPS
+    const DEFAULT_COORDS = { lat: 20.2961, lon: 85.8245, city: 'Bhubaneswar' };
+    const WEATHER_CACHE_KEY = 'sairam_ambient_weather_v8';
+    const CACHE_TTL_MS = 10 * 60 * 1000;
+
+    let weatherState = {
+      key: getSeason() === 'winter' ? 'cool' : 'clear',
+      label: '',
+      temp: null,
+      city: DEFAULT_COORDS.city,
+      isDay: null
+    };
+
+    const getAutoVibe = () => {
+      const hour = new Date().getHours();
+      if (weatherState.isDay === 0) return 'night';
+      if (hour >= 5 && hour < 11) return 'morning';
+      if (hour >= 11 && hour < 16) return 'afternoon';
+      if (hour >= 16 && hour < 19) return 'evening';
+      return 'night';
+    };
+
+    const vibeName = (v) => ({
+      morning: 'Morning',
+      afternoon: 'Afternoon',
+      evening: 'Evening',
+      night: 'Night'
+    }[v] || 'Live');
+
+    // Simple, human-friendly WMO weather mapping
+    const mapWmoCode = (code, temp) => {
+      if ((code >= 71 && code <= 77) || code === 85 || code === 86) {
+        return { key: 'snow', label: 'Snow' };
+      }
+      if (code >= 95) return { key: 'storm', label: 'Storm' };
+      if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return { key: 'rain', label: 'Rain' };
+      if (code >= 51 && code <= 57) return { key: 'rain', label: 'Light Rain' };
+      if (code === 45 || code === 48) return { key: 'fog', label: 'Misty' };
+      if (code === 3) return { key: typeof temp === 'number' && temp <= 22 ? 'cool' : 'cloudy', label: 'Cloudy' };
+      if (code === 1 || code === 2) {
+        return { key: typeof temp === 'number' && temp <= 22 ? 'cool' : 'cloudy', label: 'Partly Cloudy' };
+      }
+      if (typeof temp === 'number' && temp <= 2) return { key: 'snow', label: 'Freezing' };
+      if (typeof temp === 'number' && temp <= 22) return { key: 'cool', label: 'Clear' };
+      if (typeof temp === 'number' && temp >= 30) return { key: 'warm', label: 'Sunny' };
+      return { key: 'clear', label: 'Clear' };
+    };
+
+    const applyVibe = () => {
+      const active = getAutoVibe();
+      const season = getSeason();
+      root.setAttribute('data-vibe', active);
+      root.setAttribute('data-season', season);
+      root.setAttribute('data-weather', weatherState.key);
+
+      const themeMeta = document.querySelector('meta[name="theme-color"]');
+      if (themeMeta) {
+        const metaColors = { morning: '#FFFDF7', afternoon: '#FFFFFF', evening: '#FFF9F5', night: '#0B1120' };
+        themeMeta.setAttribute('content', metaColors[active] || '#FFFFFF');
+      }
+
+      if (badge) {
+        const parts = [];
+        if (weatherState.city) parts.push(weatherState.city);
+        if (weatherState.temp !== null) parts.push(`${Math.round(weatherState.temp)}C`);
+        if (weatherState.label) parts.push(weatherState.label);
+        parts.push(vibeName(active));
+        badge.textContent = parts.join(' - ');
+      }
+    };
+
+    const loadCachedWeather = () => {
+      try {
+        const raw = localStorage.getItem(WEATHER_CACHE_KEY);
+        if (!raw) return null;
+        const parsed = JSON.parse(raw);
+        if (
+          parsed &&
+          parsed.state &&
+          parsed.state.city &&
+          typeof parsed.state.temp === 'number' &&
+          Date.now() - parsed.ts < CACHE_TTL_MS
+        ) {
+          return parsed.state;
+        }
+      } catch (_) { /* ignore storage errors */ }
+      return null;
+    };
+
+    const saveCachedWeather = (state) => {
+      try {
+        localStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify({ ts: Date.now(), state }));
+      } catch (_) { /* ignore storage errors */ }
+    };
+
+    const reverseGeocodeCity = async (lat, lon) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 3500);
+      try {
+        const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=en`;
+        const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+        if (!res.ok) return DEFAULT_COORDS.city;
+        const data = await res.json();
+        return String(data?.city || data?.locality || data?.principalSubdivision || '').trim() || DEFAULT_COORDS.city;
+      } catch (_) {
+        return DEFAULT_COORDS.city;
+      } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    const fetchWeatherForCoords = async (lat, lon, city) => {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 4000);
+      try {
+        const url = `https://api.open-meteo.com/v1/forecast?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&current=temperature_2m,weather_code,is_day&timezone=auto`;
+        const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        const current = data?.current;
+        if (!current) return;
+        const temp = typeof current.temperature_2m === 'number' ? current.temperature_2m : null;
+        const isDay = typeof current.is_day === 'number' ? current.is_day : null;
+        const mapped = mapWmoCode(Number(current.weather_code), temp);
+        weatherState = { key: mapped.key, label: mapped.label, temp, city, isDay };
+        saveCachedWeather(weatherState);
+        applyVibe();
+      } catch (_) { /* keep current vibe if offline */ } finally {
+        clearTimeout(timer);
+      }
+    };
+
+    const fetchWeather = async () => {
+      const cached = loadCachedWeather();
+      if (cached) {
+        weatherState = cached;
+        applyVibe();
+      } else {
+        // Immediately load default studio weather so there is zero blank delay
+        fetchWeatherForCoords(DEFAULT_COORDS.lat, DEFAULT_COORDS.lon, DEFAULT_COORDS.city);
+      }
+
+      // Request real browser GPS for exact city accuracy (no wrong ISP gateway cities)
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            const lat = pos.coords.latitude;
+            const lon = pos.coords.longitude;
+            const exactCity = await reverseGeocodeCity(lat, lon);
+            await fetchWeatherForCoords(lat, lon, exactCity);
+          },
+          () => {
+            // User declined GPS -> cleanly stay on Bhubaneswar live weather
+            if (!cached) fetchWeatherForCoords(DEFAULT_COORDS.lat, DEFAULT_COORDS.lon, DEFAULT_COORDS.city);
+          },
+          { timeout: 6000, maximumAge: 600000 }
+        );
+      }
+    };
+
+    applyVibe();
+    fetchWeather();
+    setInterval(applyVibe, 60000);
+    setInterval(fetchWeather, 15 * 60 * 1000);
+  }
+
   // --- Boot ---
   document.addEventListener('DOMContentLoaded', () => {
-    const fontsLink = document.getElementById('googleFontsCss');
-    if (fontsLink) fontsLink.media = 'all';
+    initAmbientVibe();
+    initRoleSwitcher();
+    initZeroCostTool();
     renderHeroStageSwitcher();
     renderFilters();
     renderClientsGrid();

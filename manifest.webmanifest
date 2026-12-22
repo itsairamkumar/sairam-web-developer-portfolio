@@ -1,11 +1,11 @@
 {
-  "name": "Sairam Studio - Client Websites Live Showcase",
+  "name": "Sairam Web Studio - Live Client Websites & Web Apps",
   "short_name": "Sairam Web Studio",
-  "description": "Live interactive previews of Google SEO optimized client websites crafted by A Sairam Kumar Patro.",
+  "description": "Try 14+ live web apps, PWAs, and Google SEO websites built by A Sairam Kumar Patro.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#FAF9F7",
-  "theme_color": "#FAF9F7",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFFFFF",
   "icons": [
     {
       "src": "./assets/og-cover.png",
