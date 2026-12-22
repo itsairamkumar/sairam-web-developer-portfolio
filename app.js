@@ -344,6 +344,26 @@
     if (btn) btn.href = href;
   }
 
+  function mountModalIframe(safeUrl, title) {
+    const host = document.getElementById('modalIframeHost');
+    if (!host) return;
+    host.innerHTML = '';
+    if (!safeUrl) return;
+    const iframe = document.createElement('iframe');
+    iframe.id = 'modalIframe';
+    iframe.title = title || 'Client Website Full Live Preview';
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    iframe.setAttribute('sandbox', IFRAME_SANDBOX);
+    iframe.setAttribute('allow', 'camera; geolocation');
+    iframe.src = safeUrl;
+    host.appendChild(iframe);
+  }
+
+  function unmountModalIframe() {
+    const host = document.getElementById('modalIframeHost');
+    if (host) host.innerHTML = '';
+  }
+
   function openPreviewAtIndex(idx, device = 'desktop') {
     if (clients.length === 0) {
       showToast('No client entries available to preview.');
@@ -352,7 +372,6 @@
     currentModalIndex = (idx + clients.length) % clients.length;
     const c = clients[currentModalIndex];
     const modal = document.getElementById('previewModal');
-    const iframe = document.getElementById('modalIframe');
     const guard = document.getElementById('externalGuard');
 
     setModalDevice(device);
@@ -393,8 +412,7 @@
     }
 
     const safeLiveUrl = sanitizeUrl(c.previewSrc || c.liveUrl, '');
-    if (safeLiveUrl) iframe.src = safeLiveUrl;
-    else iframe.removeAttribute('src');
+    mountModalIframe(safeLiveUrl, `${c.clientName} Live Preview`);
 
     const openLiveBtn = document.getElementById('modalOpenLiveBtn');
     if (openLiveBtn) {
@@ -429,8 +447,7 @@
     const modal = document.getElementById('previewModal');
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
-    const iframe = document.getElementById('modalIframe');
-    if (iframe) iframe.removeAttribute('src');
+    unmountModalIframe();
     document.body.style.overflow = '';
     if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') {
       lastFocusedEl.focus();
@@ -444,7 +461,7 @@
     document.getElementById('nextClientBtn')?.addEventListener('click', () => openPreviewAtIndex(currentModalIndex + 1));
     document.getElementById('reloadFrameBtn')?.addEventListener('click', () => {
       const c = clients[currentModalIndex];
-      if (c) document.getElementById('modalIframe').src = sanitizeUrl(c.previewSrc || c.liveUrl, 'about:blank');
+      if (c) mountModalIframe(sanitizeUrl(c.previewSrc || c.liveUrl, ''), `${c.clientName} Live Preview`);
       showToast('Live preview reloaded');
     });
 
@@ -783,7 +800,7 @@
     if (previewModal?.classList.contains('open')) {
       previewModal.classList.remove('open');
       previewModal.setAttribute('aria-hidden', 'true');
-      document.getElementById('modalIframe')?.removeAttribute('src');
+      unmountModalIframe();
     }
     renderCmsList();
     const modal = document.getElementById('cmsModal');

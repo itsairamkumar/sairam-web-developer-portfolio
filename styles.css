@@ -983,6 +983,7 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .device-frame.mobile { width: 390px; max-width: 100%; }
 .device-urlbar { padding: 7px 12px; background: #0F172A; color: #CBD5E1; font-size: 11px; font-family: var(--font-mono); display: flex; align-items: center; gap: 8px; }
 .lock-dot { width: 8px; height: 8px; border-radius: 50%; background: #34D399; display: inline-block; flex-shrink: 0; }
+.modal-iframe-host { flex: 1; display: flex; min-height: 480px; width: 100%; background: #FFFFFF; }
 .device-frame iframe { flex: 1; width: 100%; border: none; min-height: 480px; background: #FFFFFF; }
 
 /* Project Details Side Panel inside 1-Click Preview Studio */
