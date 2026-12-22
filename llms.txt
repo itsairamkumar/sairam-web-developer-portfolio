@@ -1,0 +1,26 @@
+# Sairam Web Studio
+
+> Sairam Web Studio is a web design and full-stack frontend studio led by A Sairam Kumar Patro in Bhubaneswar, Odisha (serving clients in India and worldwide). The studio builds fast Google SEO websites, zero-cost Progressive Web Apps (PWAs), POS terminals, and interactive business web apps.
+
+## Core Information
+
+- [Live Showcase & Portfolio](https://www.itsairamkumar.com/): Interactive previews of 14+ live client web apps across Desktop, Tablet, and Mobile viewports.
+- [Packages & Quote Calculator](https://www.itsairamkumar.com/#pricing): Transparent INR and USD pricing for Invitations/Portfolios (from INR 599), Local Business Websites (INR 4,999), and Growth/Custom Web Apps (INR 14,999+).
+- [Zero-Cost Stack Savings Estimator](https://www.itsairamkumar.com/#zero-cost-tool): Interactive tool comparing monthly SaaS costs against zero-cost static and serverless web apps.
+- [Direct Contact](https://www.itsairamkumar.com/#contact): WhatsApp (+91 75045 41161) and email (itsairamkumar@gmail.com).
+
+## Featured Live Applications
+
+- [CareBridge](https://itsairamkumar.github.io/carebridge-family-health-hub/): Multi-family health hub and senior care PWA with daily medicines, refills, vitals, and private Drive reports at zero monthly hosting cost.
+- [IronPulse Fitness](https://itsairamkumar.github.io/gym-management-software/): Responsive Gym ERP covering memberships, QR attendance, billing, trainer programs, and fitness tracking.
+- [Cloud Kitchen POS](https://itsairamkumar.github.io/Cloud-Kitchen-POS/): Serverless multi-brand cloud kitchen POS with order billing, real-time kitchen ticket routing (KOT), and inventory tracking.
+- [Kafiraa Cloud Cafe POS](https://itsairamkumar.github.io/cloud-cafe-pos/): Zero-subscription cafe POS with barcode checkout, dynamic UPI QR payments, and 80mm thermal receipts.
+- [Food2Work](https://itsairamkumar.github.io/food2work/): Inclusive social impact platform connecting unconditional food assistance with voluntary daily wage work opportunities.
+- [ClearFX Reconciler](https://itsairamkumar.github.io/clearfx-multi-currency-payout-reconciler/): Automated multi-currency FX payout verification, fee variance detection, and ledger settlement reconciliation app.
+- [Attendance & Payroll Portal](https://itsairamkumar.github.io/geo-camera-attendance-payroll/): Regional geo-camera attendance, leave workflow, and automated payroll web app.
+
+## Technical & SEO Resources
+
+- [Sitemap](https://www.itsairamkumar.com/sitemap.xml): XML sitemap for search engine indexing.
+- [Robots Policy](https://www.itsairamkumar.com/robots.txt): Crawler directives for search engines and AI agents.
+- [Web App Manifest](https://www.itsairamkumar.com/manifest.webmanifest): Progressive Web App metadata.
