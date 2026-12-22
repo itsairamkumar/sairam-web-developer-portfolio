@@ -1219,7 +1219,7 @@
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 3500);
       try {
-        const url = `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=en`;
+        const url = `https://api-bdc.io/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lon)}&localityLanguage=en`;
         const res = await fetch(url, { signal: controller.signal, cache: 'no-store' });
         if (!res.ok) return DEFAULT_COORDS.city;
         const data = await res.json();
