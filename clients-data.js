@@ -10,6 +10,143 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1798038504797",
+      "clientName": "School ERP Portal",
+      "projectTitle": "School Management System",
+      "category": "SaaS & Tech",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/school-erp-management-system/",
+      "previewSrc": "https://itsairamkumar.github.io/school-erp-management-system/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "All-in-one offline ready School ERP for student admissions, daily attendance, fee receipts, exam marksheets, timetables, and role based portals.",
+      "description": "School Management System engineered for School ERP Portal. All-in-one offline ready School ERP for student admissions, daily attendance, fee receipts, exam marksheets, timetables, and role based portals.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "Custom UI",
+        "Responsive Dev",
+        "Google SEO",
+        "Role-Based Access"
+      ],
+      "demoAccess": {
+        "userId": "a.sairam.edu@gmail.com",
+        "password": "demo1234"
+      },
+      "metrics": [
+        {
+          "label": "Admin Time Saved",
+          "value": "Paperwork Cut"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "School ERP Portal partnered with Sairam Studio to launch School Management System.",
+        "author": "School ERP Portal",
+        "role": "Verified Client"
+      }
+    },
+    {
+      "id": "client-1798037301957",
+      "clientName": "IronPulse ERP",
+      "projectTitle": "Cloud Gym ERP and Fitness Management",
+      "category": "Fitness & Wellness",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/ironpulse-os-erp/",
+      "previewSrc": "https://itsairamkumar.github.io/ironpulse-os-erp/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "Modular cloud gym ERP with rotating QR attendance, smart UPI billing, supplement POS, and live multi role operations.",
+      "description": "Cloud Gym ERP and Fitness Management engineered for IronPulse ERP. Modular cloud gym ERP with rotating QR attendance, smart UPI billing, supplement POS, and live multi role operations.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "Cloud ERP",
+        "PWA Development",
+        "Firebase Auth",
+        "RBAC System",
+        "UPI POS"
+      ],
+      "metrics": [
+        {
+          "label": "ERP Modules",
+          "value": "3x Faster"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "IronPulse ERP partnered with Sairam Studio to launch Cloud Gym ERP and Fitness Management.",
+        "author": "IronPulse ERP",
+        "role": "Verified Client"
+      }
+    },
+    {
+      "id": "client-1798035348741",
+      "clientName": "Retail Store ERP",
+      "projectTitle": "E-Commerce",
+      "category": "SaaS & Tech",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/Full-Stack-E-Commerce-Store-ERP/",
+      "previewSrc": "https://itsairamkumar.github.io/Full-Stack-E-Commerce-Store-ERP/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "An installable online e-commerce store and role based store ERP with UPI QR checkout, live order tracking, GST billing, and zero cost cloud inventory.",
+      "description": "E-Commerce engineered for Retail Store ERP. An installable online e-commerce store and role based store ERP with UPI QR checkout, live order tracking, GST billing, and zero cost cloud inventory.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "Custom UI",
+        "Store ERP",
+        "Google SEO"
+      ],
+      "demoAccess": {
+        "userId": "ananya@demo.com",
+        "password": "demo1234"
+      },
+      "metrics": [
+        {
+          "label": "Hosting Cost",
+          "value": "₹0/mo"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "Retail Store ERP partnered with Sairam Studio to launch E-Commerce.",
+        "author": "Retail Store ERP",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1797837724220",
       "clientName": "CareBridge",
       "projectTitle": "Family Health Hub & Senior Care",
