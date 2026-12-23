@@ -70,6 +70,7 @@
   let activeCurrency = 'INR';
   let activePlanDuration = '1m';
   let currentModalIndex = 0;
+  let activeModalDevice = 'desktop';
   let activeHeroClientId = null;
   let heroVpObserved = false;
   let lastFocusedEl = null;
@@ -118,13 +119,19 @@
     };
   }
 
+  function getBaseClientsSignature() {
+    const defaults = Array.isArray(baseConfig.clients) ? baseConfig.clients : [];
+    return defaults.map((c) => `${c?.id || ''}:${c?.category || ''}`).join('|');
+  }
+
   function loadClients() {
+    const baseSig = getBaseClientsSignature();
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) {
-          const valid = parsed.map(normalizeClient).filter(Boolean);
+        if (parsed && !Array.isArray(parsed) && parsed.baseSignature === baseSig && Array.isArray(parsed.clients)) {
+          const valid = parsed.clients.map(normalizeClient).filter(Boolean);
           if (valid.length > 0) return valid;
         }
       }
@@ -135,7 +142,10 @@
 
   function saveClients() {
     try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(clients));
+      localStorage.setItem(STORAGE_KEY, JSON.stringify({
+        baseSignature: getBaseClientsSignature(),
+        clients
+      }));
     } catch (_) { /* ignore quota errors */ }
   }
 
@@ -210,8 +220,10 @@
     }
 
     bar.innerHTML = cats.map((cat) => {
-      const label = cat === 'All' ? `All (${pool.length})` : cat;
-      return `<button type="button" class="filter-pill ${cat === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(label)}</button>`;
+      const count = cat === 'Featured'
+        ? Math.min(INITIAL_LIMIT, pool.length)
+        : (cat === 'All' ? pool.length : pool.filter((c) => c.category === cat).length);
+      return `<button type="button" class="filter-pill ${cat === activeCategory ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)} (${count})</button>`;
     }).join('');
 
     bar.onclick = (e) => {
@@ -316,6 +328,7 @@
 
   // --- Full-Screen Multi-Device Studio Modal ---
   function setModalDevice(device = 'desktop') {
+    activeModalDevice = device;
     document.querySelectorAll('.dev-btn').forEach((b) => b.classList.toggle('active', b.dataset.device === device));
     const frame = document.getElementById('deviceFrame');
     if (frame) frame.className = `device-frame ${device}`;
@@ -409,8 +422,9 @@
       }
     }
 
-    const safeLiveUrl = sanitizeUrl(c.previewSrc || c.liveUrl, '');
-    mountModalIframe(safeLiveUrl, `${c.clientName} Live Preview`);
+    const safePreviewUrl = sanitizeUrl(c.previewSrc || c.liveUrl, '');
+    const safeLiveUrl = sanitizeUrl(c.liveUrl || c.previewSrc, '');
+    mountModalIframe(safePreviewUrl, `${c.clientName} Live Preview`);
 
     const openLiveBtn = document.getElementById('modalOpenLiveBtn');
     if (openLiveBtn) {
@@ -455,8 +469,8 @@
 
   function initPreviewModalControls() {
     document.getElementById('closeModalBtn')?.addEventListener('click', closePreviewModal);
-    document.getElementById('prevClientBtn')?.addEventListener('click', () => openPreviewAtIndex(currentModalIndex - 1));
-    document.getElementById('nextClientBtn')?.addEventListener('click', () => openPreviewAtIndex(currentModalIndex + 1));
+    document.getElementById('prevClientBtn')?.addEventListener('click', () => openPreviewAtIndex(currentModalIndex - 1, activeModalDevice));
+    document.getElementById('nextClientBtn')?.addEventListener('click', () => openPreviewAtIndex(currentModalIndex + 1, activeModalDevice));
     document.getElementById('reloadFrameBtn')?.addEventListener('click', () => {
       const c = clients[currentModalIndex];
       if (c) mountModalIframe(sanitizeUrl(c.previewSrc || c.liveUrl, ''), `${c.clientName} Live Preview`);
@@ -899,8 +913,8 @@
       refreshAllViews();
       e.target.reset();
       document.getElementById('cmsYear').value = '2026';
-      document.getElementById('cmsMetricLabel').value = 'Lead Growth';
-      document.getElementById('cmsMetricValue').value = '+140%';
+      document.getElementById('cmsMetricLabel').value = 'Hosting Cost';
+      document.getElementById('cmsMetricValue').value = '₹0/mo';
       document.getElementById('cmsDeliverables').value = 'Custom UI, Responsive Dev, Google SEO';
       showToast(`Added "${clientName}" to live showcase!`);
     });
@@ -1006,10 +1020,10 @@
           e.preventDefault();
           first.focus();
         }
-      } else if (previewOpen && e.key === 'ArrowLeft') {
-        openPreviewAtIndex(currentModalIndex - 1);
-      } else if (previewOpen && e.key === 'ArrowRight') {
-        openPreviewAtIndex(currentModalIndex + 1);
+      } else if (previewOpen && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        const tag = document.activeElement?.tagName;
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+        openPreviewAtIndex(currentModalIndex + (e.key === 'ArrowRight' ? 1 : -1), activeModalDevice);
       }
     });
   }
@@ -1041,8 +1055,13 @@
       if (noteEl) noteEl.textContent = cfg.note;
       if (headingEl) headingEl.innerHTML = cfg.heading;
       if (kpiStripEl && cfg.kpis) {
+        const roleCount = cfg.filterCats
+          ? clients.filter((c) => cfg.filterCats.includes(c.category)).length
+          : clients.length;
         kpiStripEl.innerHTML = cfg.kpis.map((k, i) => {
-          const val = (role === 'clients' && i === 0) ? `${clients.length}+` : k.value;
+          const val = (role === 'clients' && i === 0)
+            ? `${clients.length}+`
+            : ((role === 'creators' && i === 0) ? `${roleCount}+` : k.value);
           const idAttr = (role === 'clients' && i === 0) ? ' id="heroCountVal"' : '';
           return `
           <div class="kpi-box">
