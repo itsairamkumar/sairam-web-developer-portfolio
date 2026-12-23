@@ -309,12 +309,9 @@
   }
 
   document.getElementById('clientsGrid')?.addEventListener('click', (e) => {
-    const card = e.target.closest('[data-id]');
-    if (!card) return;
-    const id = card.dataset.id;
-    const actionEl = e.target.closest('[data-action="open-studio"]');
-    if (!actionEl) return;
-    openPreviewById(id, 'desktop');
+    const card = e.target.closest('.bento-card[data-id]');
+    if (!card || e.target.closest('a')) return;
+    openPreviewById(card.dataset.id, 'desktop');
   });
 
   // --- Full-Screen Multi-Device Studio Modal ---
@@ -377,7 +374,8 @@
     setModalDevice(device);
     document.getElementById('modalClientName').textContent = c.clientName;
     document.getElementById('modalClientCat').textContent = `${c.category} - ${c.year || '2026'}`;
-    document.getElementById('modalUrlText').textContent = `Sairam Studio Live Preview - ${c.clientName} (${c.category})`;
+    const urlTextEl = document.getElementById('modalUrlText');
+    if (urlTextEl) urlTextEl.textContent = `Sairam Studio Live Preview - ${c.clientName} (${c.category})`;
 
     const cmsModal = document.getElementById('cmsModal');
     if (cmsModal?.classList.contains('open')) {
@@ -495,9 +493,9 @@
       name: "Invitation & Portfolio",
       desc: "Animated invites and portfolios with smooth slides.",
       durations: [
-        { key: "1m", label: "1 Month", inr: "₹599", mrpInr: "₹3,599", saveInr: "Save ₹3,000 (83% Off)", usd: "$7", mrpUsd: "$43", saveUsd: "Save $36 (84% Off)" },
-        { key: "1y", label: "1 Year", inr: "₹1,199", mrpInr: "₹3,599", saveInr: "Save ₹2,400 (67% Off)", usd: "$15", mrpUsd: "$43", saveUsd: "Save $28 (65% Off)" },
-        { key: "life", label: "Lifetime", inr: "₹1,999", mrpInr: "₹3,599", saveInr: "Save ₹1,600 (44% Off)", usd: "$25", mrpUsd: "$43", saveUsd: "Save $18 (42% Off)" }
+        { key: "1m", label: "1 Month", inr: "₹599", mrpInr: "₹3,599", saveInr: "Save ₹3,000 (83% Off)", usd: "$9", mrpUsd: "$49", saveUsd: "Save $40 (82% Off)" },
+        { key: "1y", label: "1 Year", inr: "₹1,199", mrpInr: "₹3,599", saveInr: "Save ₹2,400 (67% Off)", usd: "$19", mrpUsd: "$49", saveUsd: "Save $30 (61% Off)" },
+        { key: "life", label: "Lifetime", inr: "₹1,999", mrpInr: "₹3,599", saveInr: "Save ₹1,600 (44% Off)", usd: "$29", mrpUsd: "$49", saveUsd: "Save $20 (41% Off)" }
       ],
       items: [
         "Animated Sections & Smooth Image Slider",
@@ -508,12 +506,12 @@
     {
       name: "Local Business Website",
       subtag: "ONE-TIME BUILD - 5-7 DAYS",
-      inr: "₹4,999",
-      mrpInr: "₹9,999",
-      saveInr: "Save ₹5,000 (50% Off)",
-      usd: "$69",
-      mrpUsd: "$129",
-      saveUsd: "Save $60 (47% Off)",
+      inr: "₹14,999",
+      mrpInr: "₹24,999",
+      saveInr: "Save ₹10,000 (40% Off)",
+      usd: "$199",
+      mrpUsd: "$299",
+      saveUsd: "Save $100 (33% Off)",
       unit: "/ project",
       featured: true,
       desc: "Clinics, gyms, cafes, salons and local brands.",
@@ -526,14 +524,14 @@
     {
       name: "Growth Brand & Custom App",
       subtag: "WEB APP + MOBILE - 10-14 DAYS",
-      inr: "₹14,999+",
-      mrpInr: "₹24,999",
-      saveInr: "Save ₹10,000 (40% Off)",
-      usd: "$189+",
-      mrpUsd: "$299",
-      saveUsd: "Save $110 (37% Off)",
+      inr: "₹29,999+",
+      mrpInr: "₹49,999",
+      saveInr: "Save ₹20,000 (40% Off)",
+      usd: "$449+",
+      mrpUsd: "$699",
+      saveUsd: "Save $250 (36% Off)",
       unit: "/ project",
-      desc: "Growth sites, web apps and mobile UI.",
+      desc: "Growth sites, web apps, POS and mobile UI.",
       items: [
         "Custom Web Application & Mobile UI",
         "Interactive Booking, Cart & Calculators",
@@ -595,27 +593,27 @@
       name: 'Invitation / Portfolio',
       tierLabel: '2. Validity & Hosting Plan',
       tiers: [
-        { key: '1m', label: '1 Month', inr: 599, mrpInr: 3599, usd: 7, mrpUsd: 43, time: '48 Hours - Animations + Image Slider' },
-        { key: '1y', label: '1 Year', inr: 1199, mrpInr: 3599, usd: 15, mrpUsd: 43, time: '48 Hours - Priority Year Hosting' },
-        { key: 'life', label: 'Lifetime', inr: 1999, mrpInr: 3599, usd: 25, mrpUsd: 43, time: '48-72 Hours - Full Ownership' }
+        { key: '1m', label: '1 Month', inr: 599, mrpInr: 3599, usd: 9, mrpUsd: 49, time: '48 Hours - Animations + Image Slider' },
+        { key: '1y', label: '1 Year', inr: 1199, mrpInr: 3599, usd: 19, mrpUsd: 49, time: '48 Hours - Priority Year Hosting' },
+        { key: 'life', label: 'Lifetime', inr: 1999, mrpInr: 3599, usd: 29, mrpUsd: 49, time: '48-72 Hours - Full Ownership' }
       ]
     },
     local: {
       name: 'Local Business Website',
       tierLabel: '2. Business Website Scope',
       tiers: [
-        { key: 'starter', label: 'Starter (3 Pages)', inr: 4999, mrpInr: 9999, usd: 69, mrpUsd: 129, time: '5-7 Days - Google Maps + WhatsApp' },
-        { key: 'pro', label: 'Pro SEO (5 Pages)', inr: 7999, mrpInr: 14999, usd: 109, mrpUsd: 199, time: '7-10 Days - Full Local Schema' },
-        { key: 'booking', label: 'Lead + Booking Flow', inr: 10999, mrpInr: 19999, usd: 149, mrpUsd: 249, time: '10 Days - Inquiry & Slot System' }
+        { key: 'starter', label: 'Starter (3-5 Pages)', inr: 14999, mrpInr: 24999, usd: 199, mrpUsd: 299, time: '5-7 Days - Google Maps + WhatsApp' },
+        { key: 'pro', label: 'Pro Local SEO (7 Pages)', inr: 19999, mrpInr: 29999, usd: 299, mrpUsd: 399, time: '7-10 Days - Full Local Schema' },
+        { key: 'booking', label: 'Lead + Booking System', inr: 24999, mrpInr: 39999, usd: 399, mrpUsd: 549, time: '10 Days - Inquiry & Slot System' }
       ]
     },
     growth: {
       name: 'Growth / Custom App',
       tierLabel: '2. Application Complexity',
       tiers: [
-        { key: 'brand', label: 'Growth Site UI', inr: 14999, mrpInr: 24999, usd: 189, mrpUsd: 299, time: '10-12 Days - Fast Speed & SEO' },
-        { key: 'webapp', label: 'Web App + Mobile', inr: 24999, mrpInr: 39999, usd: 329, mrpUsd: 499, time: '14 Days - Interactive Tools & Mobile QA' },
-        { key: 'portal', label: 'Full-Stack Portal', inr: 44999, mrpInr: 69999, usd: 599, mrpUsd: 899, time: '18-24 Days - Database + Admin Panel' }
+        { key: 'brand', label: 'Growth Brand Site', inr: 29999, mrpInr: 49999, usd: 449, mrpUsd: 699, time: '10-14 Days - Fast Speed & SEO' },
+        { key: 'webapp', label: 'Custom Web App + PWA', inr: 45000, mrpInr: 69999, usd: 699, mrpUsd: 999, time: '14-18 Days - Interactive Tools & Mobile QA' },
+        { key: 'portal', label: 'Full-Stack ERP / POS', inr: 75000, mrpInr: 105000, usd: 1199, mrpUsd: 1599, time: '20-28 Days - Database + Admin Panel' }
       ]
     }
   };
@@ -1281,11 +1279,97 @@
     setInterval(fetchWeather, 15 * 60 * 1000);
   }
 
+  // --- Lightweight GPU-Composited Studio Cursor (Desktop Only, Auto-Sleeps When Idle) ---
+  function initStudioCursor() {
+    if (reducedMotion || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const ring = document.getElementById('studioCursorRing');
+    const dot = document.getElementById('studioCursorDot');
+    const label = document.getElementById('studioCursorLabel');
+    if (!ring || !dot) return;
+
+    let tx = -100;
+    let ty = -100;
+    let rx = -100;
+    let ry = -100;
+    let rafId = 0;
+    let visible = false;
+    let pressed = false;
+    let mode = 'default';
+
+    const render = () => {
+      rx += (tx - rx) * 0.2;
+      ry += (ty - ry) * 0.2;
+      const scale = pressed ? 0.86 : (mode === 'link' ? 1.38 : 1);
+      dot.style.transform = `translate3d(${tx}px, ${ty}px, 0)`;
+      ring.style.transform = `translate3d(${rx.toFixed(1)}px, ${ry.toFixed(1)}px, 0) scale(${scale})`;
+
+      if (Math.abs(tx - rx) > 0.25 || Math.abs(ty - ry) > 0.25) {
+        rafId = requestAnimationFrame(render);
+      } else {
+        rafId = 0;
+      }
+    };
+
+    const kick = () => {
+      if (!rafId) rafId = requestAnimationFrame(render);
+    };
+
+    const setMode = (nextMode, text = '') => {
+      if (mode === nextMode && (!label || label.textContent === text)) return;
+      mode = nextMode;
+      ring.classList.toggle('is-link', nextMode === 'link');
+      ring.classList.toggle('is-card', nextMode === 'card');
+      dot.classList.toggle('is-card', nextMode === 'card');
+      if (label) label.textContent = text;
+      kick();
+    };
+
+    document.addEventListener('pointermove', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      tx = e.clientX;
+      ty = e.clientY;
+      if (!visible) {
+        rx = tx;
+        ry = ty;
+        visible = true;
+        ring.classList.add('is-visible');
+        dot.classList.add('is-visible');
+      }
+
+      const target = e.target;
+      if (target?.closest('iframe, input, textarea, select')) {
+        ring.classList.remove('is-visible');
+        dot.classList.remove('is-visible');
+        return;
+      }
+      ring.classList.add('is-visible');
+      dot.classList.add('is-visible');
+
+      if (target?.closest('.bento-card') && !target.closest('button, a')) {
+        setMode('card', 'Preview');
+      } else if (target?.closest('a, button, summary, .role-pill, .filter-pill, .est-pill, .dur-btn')) {
+        setMode('link', '');
+      } else {
+        setMode('default', '');
+      }
+      kick();
+    }, { passive: true });
+
+    document.addEventListener('pointerdown', () => { pressed = true; kick(); }, { passive: true });
+    document.addEventListener('pointerup', () => { pressed = false; kick(); }, { passive: true });
+    document.addEventListener('mouseleave', () => {
+      visible = false;
+      ring.classList.remove('is-visible');
+      dot.classList.remove('is-visible');
+    });
+  }
+
   // --- Boot ---
   document.addEventListener('DOMContentLoaded', () => {
     const fontsLink = document.getElementById('googleFontsCss');
     if (fontsLink) fontsLink.media = 'all';
     initAmbientVibe();
+    initStudioCursor();
     initRoleSwitcher();
     initZeroCostTool();
     renderHeroStageSwitcher();

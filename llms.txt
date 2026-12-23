@@ -5,7 +5,7 @@
 ## Core Information
 
 - [Live Showcase & Portfolio](https://www.itsairamkumar.com/): Interactive previews of 14+ live client web apps across Desktop, Tablet, and Mobile viewports.
-- [Packages & Quote Calculator](https://www.itsairamkumar.com/#pricing): Transparent INR and USD pricing for Invitations/Portfolios (from INR 599), Local Business Websites (INR 4,999), and Growth/Custom Web Apps (INR 14,999+).
+- [Packages & Quote Calculator](https://www.itsairamkumar.com/#pricing): Transparent INR and USD pricing for Invitations/Portfolios (from INR 599), Local Business Websites (INR 14,999), and Growth/Custom Web Apps (INR 29,999 to INR 75,000+).
 - [Zero-Cost Stack Savings Estimator](https://www.itsairamkumar.com/#zero-cost-tool): Interactive tool comparing monthly SaaS costs against zero-cost static and serverless web apps.
 - [Direct Contact](https://www.itsairamkumar.com/#contact): WhatsApp (+91 75045 41161) and email (itsairamkumar@gmail.com).
 
