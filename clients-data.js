@@ -10,6 +10,49 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1798127478606",
+      "clientName": "StillSpace",
+      "projectTitle": "Calm Focus Timer, Sleep Ritual & Anti-Burnout PWA",
+      "category": "Healthcare",
+      "year": "2026",
+      "liveUrl": "https://stillspace.calm-focus.workers.dev/",
+      "previewSrc": "https://stillspace.calm-focus.workers.dev/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "Privacy first offline PWA with calm focus timer, 60s urge pause, evening sleep ritual, 20-20-20 eye rest, burnout tracker, and invite only micro circles.",
+      "description": "Calm Focus Timer, Sleep Ritual & Anti-Burnout PWA engineered for StillSpace. Privacy first offline PWA with calm focus timer, 60s urge pause, evening sleep ritual, 20-20-20 eye rest, burnout tracker, and invite only micro circles.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "Offline-First PWA",
+        "Focus Timer",
+        "Ambient Audio",
+        "Google SEO"
+      ],
+      "metrics": [
+        {
+          "label": "Offline Mode",
+          "value": "₹0/mo"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "StillSpace partnered with Sairam Studio to launch Calm Focus Timer, Sleep Ritual & Anti-Burnout PWA.",
+        "author": "StillSpace",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1798038504797",
       "clientName": "School ERP Portal",
       "projectTitle": "School Management System",
