@@ -10,6 +10,49 @@ window.SAIRAM_PORTFOLIO_CONFIG = {
   },
   "clients": [
     {
+      "id": "client-1798253309385",
+      "clientName": "UniPulse ERP",
+      "projectTitle": "University Management System & Campus ERP",
+      "category": "SaaS & Tech",
+      "year": "2026",
+      "liveUrl": "https://itsairamkumar.github.io/university-management-system-firebase/",
+      "previewSrc": "https://itsairamkumar.github.io/university-management-system-firebase/",
+      "isLocalDemo": false,
+      "iframeFriendly": true,
+      "seoOptimized": true,
+      "featured": true,
+      "accent": "#3B5BDB",
+      "tagline": "A complete 6 role university ERP web app for admissions, QR attendance, exam papers, online quizzes, fees, bulk promotions, and parent updates.",
+      "description": "University Management System & Campus ERP engineered for UniPulse ERP. A complete 6 role university ERP web app for admissions, QR attendance, exam papers, online quizzes, fees, bulk promotions, and parent updates.",
+      "challenge": "Modernize digital presence and deliver measurable customer conversions.",
+      "solution": "Designed and launched a responsive, Google SEO optimized web experience.",
+      "deliverables": [
+        "6 Role RBAC",
+        "PWA App",
+        "Responsive UI",
+        "Google SEO"
+      ],
+      "metrics": [
+        {
+          "label": "Hosting Cost",
+          "value": "₹0/mo"
+        },
+        {
+          "label": "Google SEO",
+          "value": "Optimized"
+        },
+        {
+          "label": "Responsive",
+          "value": "100%"
+        }
+      ],
+      "testimonial": {
+        "quote": "UniPulse ERP partnered with Sairam Studio to launch University Management System & Campus ERP.",
+        "author": "UniPulse ERP",
+        "role": "Verified Client"
+      }
+    },
+    {
       "id": "client-1798127478606",
       "clientName": "StillSpace",
       "projectTitle": "Calm Focus Timer, Sleep Ritual & Anti-Burnout PWA",
